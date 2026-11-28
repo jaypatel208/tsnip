@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTA 6 Week One on Tsnip</title>
+<meta name="description" content="What 15 Indian channels and their chats clipped in the week GTA 6 launched: two midnights, Tsnip's busiest day ever, the alien hunt, Mandy fact-checked.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tsnip">
+<meta property="og:title" content="GTA 6 Week One on Tsnip">
+<meta property="og:description" content="232 moments on launch day, Tsnip's busiest day ever. Two midnights, the alien hunt, Mandy fact-checked: tap through the week.">
+<meta property="og:url" content="https://tsnip.vercel.app/wrapped/gta6-week-one">
+<meta property="og:image" content="https://tsnip.vercel.app/wrapped/gta6-week-one/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GTA 6 Week One on Tsnip: a sunset 6 with palm trees, and 232, Tsnip's busiest day ever.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111222">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFA948' d='M12 2.2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3l-6 3.3 1.3-6.7-5-4.7 6.8-.8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&family=Passion+One:wght@400;700;900&display=swap">
+<style>
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+/* Layout: a phone-sized story player (a fixed 390x693 canvas scaled as one
+   piece, so nothing reflows) on GTA VI's night ground; below it the same 14
+   cards as a loading-screen collage of slant-cut panels at natural height.
+   Palette after GTA VI's identity: cream on ink, the sunset kept for big
+   moments, flamingo only as a hard shadow. One committed dark look. */
+:root {
+  --night-a: #1F1F38;
+  --night-b: #18182D;
+  --ink: #111222;
+  --ink-deep: #0C0D1B;
+  --ink-2: #1B1C33;
+  --violet: #300355;
+  --violet-2: #5A0A78;
+  --dusk: #2B2F6E;
+  --cream: #FFF1DC;
+  --soft: #D9D2F0;
+  --amber: #FFA948;
+  --pinklite: #FF9EC4;
+  --green: #7CD992;
+  --flamingo: #CC46A0;
+  --outline: #1E0031;
+  --head: "Anton", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --stamp: "Passion One", "Arial Black", Impact, sans-serif;
+  --body: "Inter", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background-color: var(--ink); }
+body {
+  background-color: var(--ink);
+  background-image: linear-gradient(189deg, #1F1F38 0.55%, #18182D 30.38%, #111222 65.19%, #0C0D1B 100%);
+  background-attachment: fixed;
+  color: var(--cream); font: 400 16px/1.45 var(--body);
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.page {
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+  display: grid; gap: 44px;
+}
+.masthead { display: grid; gap: 6px; }
+.masthead .kick { font: 700 13px/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--amber); margin: 0; }
+.masthead h1 { font: 400 clamp(34px, 6vw, 64px)/1 var(--head); text-transform: uppercase; letter-spacing: .01em; margin: 0; text-shadow: 4px 4px 0 var(--flamingo); }
+.masthead p.sub { margin: 4px 0 0; color: var(--soft); max-width: 60ch; }
+
+/* ---------- player ---------- */
+.player { display: grid; justify-items: center; gap: 18px; }
+.frame {
+  position: relative; width: min(100%, 430px, calc((100dvh - 150px) * 390 / 693)); min-width: 280px;
+  aspect-ratio: 390 / 693; background: var(--ink); overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 97.4%, 0 100%);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer;
+}
+.canvas { position: absolute; left: 0; top: 0; width: 390px; height: 693px; transform-origin: 0 0; }
+.bars { position: absolute; z-index: 5; left: 14px; right: 14px; top: 12px; display: flex; gap: 4px; }
+.bars span { flex: 1; height: 4px; background: rgba(255, 241, 220, .25); overflow: hidden; }
+.bars i { display: block; height: 100%; width: 0; background: var(--flamingo); }
+.bars span.done i { background: var(--cream); }
+.slides .card { position: absolute; inset: 0; visibility: hidden; overflow-y: auto; padding-top: 38px; clip-path: none; }
+.slides .card.on { visibility: visible; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; align-items: center; }
+.btn { filter: drop-shadow(4px 4px 0 var(--flamingo)); }
+.btn button {
+  font: 800 14px/1 var(--body); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink); background: var(--cream); border: 0; padding: 12px 18px 11px; cursor: pointer;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+.btn button:hover { background: var(--amber); }
+.count { font: 700 14px/1 var(--body); color: var(--soft); min-width: 5ch; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ---------- cards ---------- */
+.card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 14px;
+  padding: 30px 26px 50px; background-color: var(--ink); color: var(--cream);
+  font: 400 16px/1.45 var(--body);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 0 100%);
+  overflow: hidden;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 241, 220, .06) 1.1px, transparent 1.7px);
+  background-size: 8px 8px;
+}
+.card > * { margin: 0; position: relative; z-index: 1; min-width: 0; }
+.card :where(p, h2, ul, ol, table) { margin: 0; }
+.card > .push { margin-top: auto; }
+.p-violet { background-color: var(--violet-2); background-image: linear-gradient(170deg, #300355 0%, #5A0A78 100%); }
+.p-dusk { background-color: var(--dusk); background-image: linear-gradient(170deg, #1F1F38 0%, #2B2F6E 100%); }
+
+/* decorative backdrop: haze, skyline, palms (Ken Burns on the active story card) */
+.card > .art { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.art .haze { position: absolute; inset: auto -20% -10% -20%; height: 55%; background: radial-gradient(60% 60% at 50% 100%, rgba(241, 183, 187, .16), rgba(181, 134, 195, .10) 45%, rgba(118, 108, 172, 0) 75%); }
+.art .skyline { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 64px; }
+.art .palm { position: absolute; bottom: -6px; width: 92px; height: 150px; }
+.art .palm.l { left: -18px; }
+.art .palm.r { right: -22px; transform: scaleX(-1); }
+
+/* type */
+.eyebrow { font: 700 13px/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--amber); }
+.h { font: 400 38px/1.02 var(--head); text-transform: uppercase; letter-spacing: .01em; color: var(--cream); text-wrap: balance; }
+.h.sm { font-size: 31px; }
+.lede { font: 600 18px/1.35 var(--body); color: var(--cream); text-wrap: balance; }
+.note { font: 400 14px/1.45 var(--body); color: var(--soft); }
+.body { font: 400 16px/1.45 var(--body); color: var(--cream); }
+
+/* big sunset numbers: dark outline, white keyline, sunset fill */
+.disp { display: grid; justify-items: start; font: 400 104px/.95 var(--head); letter-spacing: .01em; padding-left: 6px; }
+.disp > span { grid-area: 1 / 1; white-space: nowrap; }
+.disp .o { color: var(--outline); -webkit-text-stroke: 14px var(--outline); }
+.disp .k { color: #FFFFFF; -webkit-text-stroke: 6px #FFFFFF; }
+.disp .f { color: transparent; background-image: linear-gradient(180deg, #F76685 0%, #FF885F 55%, #FFA948 100%); -webkit-background-clip: text; background-clip: text; }
+.disp.sm { font-size: 84px; }
+
+/* HUD stamps */
+.stamp { font: 900 28px/1 var(--stamp); color: var(--amber); text-transform: uppercase; letter-spacing: .02em; text-shadow: 3px 3px 0 var(--outline); }
+.stamp.big { font-size: 40px; }
+
+/* stat rows */
+.stats { list-style: none; padding: 0; display: grid; gap: 10px; }
+.stat { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.stat b { font: 400 30px/1 var(--head); color: var(--amber); letter-spacing: .01em; }
+.stat span { font: 400 15px/1.4 var(--body); color: var(--cream); }
+
+/* GTA VI phone messages: the chat's own words */
+.phone { list-style: none; padding: 0; display: grid; gap: 8px; }
+.msg {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px;
+  background-color: var(--ink-2); border-radius: 14px 14px 14px 4px; padding: 9px 12px 10px;
+  box-shadow: 0 0 0 1px rgba(255, 241, 220, .08);
+}
+.msg .from { font: 700 12.5px/1.25 var(--body); color: var(--pinklite); letter-spacing: .02em; }
+.msg time { font: 600 12.5px/1.25 var(--body); color: var(--soft); font-variant-numeric: tabular-nums; justify-self: end; white-space: nowrap; }
+.msg .say { grid-column: 1 / -1; font: 700 17px/1.3 var(--body); color: var(--cream); }
+.msg .ctx { grid-column: 1 / -1; font: 400 13.5px/1.4 var(--body); color: var(--soft); }
+
+/* midnights */
+.clock { display: grid; gap: 6px; }
+.clock .t { font: 400 52px/1 var(--head); color: var(--amber); }
+.clock .t small { font: 700 13px/1 var(--body); color: var(--soft); letter-spacing: .1em; margin-left: 10px; vertical-align: 10px; }
+
+/* cover */
+.cover .lockup { display: flex; align-items: flex-end; gap: 10px; position: relative; }
+.cover .gta { font: 400 64px/.9 var(--head); color: var(--cream); text-shadow: 4px 4px 0 var(--flamingo); padding-bottom: 14px; }
+.cover .disp.six { font-size: 236px; line-height: .86; }
+.cover .disp.six .f { background-image: linear-gradient(180deg, #4C5FCA 0%, #813DBB 22%, #CC46A0 44%, #F76685 62%, #FF885F 80%, #FFA948 100%); }
+.cover .fronds { position: absolute; left: 118px; bottom: -8px; width: 150px; height: 130px; z-index: 2; }
+.cover .title { font: 400 46px/1.08 var(--head); text-transform: uppercase; color: var(--cream); text-shadow: 4px 4px 0 var(--flamingo); }
+
+/* wanted stars */
+.stars { display: flex; align-items: center; gap: 6px; }
+.stars svg { width: 34px; height: 34px; }
+.stars .lbl { font: 900 22px/1 var(--stamp); color: var(--amber); margin-left: 8px; text-shadow: 2px 2px 0 var(--outline); }
+
+/* mission checklist */
+.mission { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mission span { font: 700 13px/1.25 var(--body); color: var(--cream); padding: 7px 9px; background-color: rgba(255, 241, 220, .07); border-left: 3px solid var(--amber); }
+
+/* creator */
+.cname { font: 400 54px/1.04 var(--head); text-transform: uppercase; color: var(--cream); text-shadow: 4px 4px 0 var(--flamingo); }
+.quote { font: 700 22px/1.25 var(--body); font-style: italic; color: var(--cream); }
+.cash { display: grid; gap: 4px; }
+.cash b { font: 900 52px/1 var(--stamp); color: var(--green); text-shadow: 3px 3px 0 var(--outline); font-variant-numeric: tabular-nums; }
+.tag { font: 700 12.5px/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+
+/* myth */
+.myth { display: grid; gap: 8px; padding: 12px 14px; background-color: var(--ink); border-left: 4px solid var(--amber); }
+.myth p { margin: 0; font: 400 15px/1.45 var(--body); color: var(--cream); }
+.myth b { color: var(--amber); }
+
+/* charts */
+.chart { width: 100%; height: auto; display: block; }
+.themes { display: grid; gap: 8px; }
+.trow { display: grid; grid-template-columns: 148px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font: 600 14.5px/1.2 var(--body); color: var(--cream); }
+.trow .bar { height: 12px; background-color: #2A2B4A; }
+.trow .bar i { display: block; height: 100%; background-image: linear-gradient(90deg, #CC46A0, #FFA948); }
+.trow b { font: 400 18px/1 var(--head); color: var(--amber); text-align: right; }
+.tbl { width: 100%; border-collapse: collapse; font: 600 14.5px/1.2 var(--body); }
+.tbl th { font: 700 12px/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); text-align: left; padding: 0 0 8px; }
+.tbl td { padding: 6px 0; border-top: 1px solid rgba(255, 241, 220, .12); color: var(--cream); vertical-align: middle; }
+.tbl td.x { width: 84px; }
+.tbl .v { display: block; font: 400 18px/1 var(--head); font-variant-numeric: tabular-nums; }
+.tbl .v.up { color: var(--amber); }
+.tbl .v.pk { color: var(--pinklite); }
+.tbl .v.dn { color: var(--soft); }
+.tbl .mini { display: block; height: 4px; margin-top: 5px; background-color: #2A2B4A; width: 64px; }
+.tbl .mini i { display: block; height: 100%; }
+.tbl .mini.c i { background-color: var(--amber); }
+.tbl .mini.w i { background-color: var(--pinklite); }
+
+/* ---------- collage of every card ---------- */
+.all h2 { font: 400 clamp(26px, 3.4vw, 36px)/1 var(--head); text-transform: uppercase; margin: 0 0 8px; text-shadow: 3px 3px 0 var(--flamingo); }
+.all > p { margin: 0 0 20px; color: var(--soft); max-width: 62ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px; align-items: start; }
+.grid .card { scroll-margin-top: 20px; }
+.grid .card:nth-child(even) { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 18px)); }
+.grid .card:target { box-shadow: inset 0 0 0 3px var(--amber); }
+
+.sources { color: var(--soft); font-size: 14px; display: grid; gap: 10px; }
+.sources h2 { font: 400 26px/1 var(--head); text-transform: uppercase; margin: 0; color: var(--cream); }
+.sources ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.sources p { margin: 0; max-width: 78ch; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .slides .card.on > .art > .haze, .slides .card.on > .art > .skyline { animation: kb 16s ease-out both; }
+  .slides .card.on > :not(.art) { animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; }
+  .slides .card.on > :nth-child(3) { animation-delay: .06s; }
+  .slides .card.on > :nth-child(n+4) { animation-delay: .12s; }
+  @keyframes kb { from { transform: scale(1); } to { transform: scale(1.08) translateY(-6px); } }
+  @keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
+}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="tsSunsetV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#CC46A0"/><stop offset=".5" stop-color="#FF885F"/><stop offset="1" stop-color="#FFA948"/>
+    </linearGradient>
+    <symbol id="tsPalm" viewBox="0 0 100 160">
+      <path d="M51 160 C 49 122, 44 84, 50 46" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <path fill="currentColor" d="M50 44 C 30 30, 10 34, 0 52 C 16 40, 32 41, 50 47 Z"/>
+      <path fill="currentColor" d="M50 44 C 70 30, 90 34, 100 52 C 84 40, 68 41, 50 47 Z"/>
+      <path fill="currentColor" d="M50 44 C 38 20, 20 10, 6 14 C 22 18, 36 28, 50 47 Z"/>
+      <path fill="currentColor" d="M50 44 C 62 20, 80 10, 94 14 C 78 18, 64 28, 50 47 Z"/>
+      <path fill="currentColor" d="M50 44 C 48 24, 54 8, 64 2 C 58 16, 56 30, 51 47 Z"/>
+      <path fill="currentColor" d="M50 46 C 36 50, 24 62, 20 80 C 30 65, 40 57, 50 49 Z"/>
+      <path fill="currentColor" d="M50 46 C 64 50, 76 62, 80 80 C 70 65, 60 57, 50 49 Z"/>
+    </symbol>
+    <symbol id="tsStar" viewBox="0 0 24 24">
+      <path d="M12 2.2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+  <header class="masthead">
+    <p class="kick">Tsnip presents · 18–24 Nov 2026</p>
+    <h1>GTA 6 Week One</h1>
+    <p class="sub">What 15 Indian channels and their chats clipped in the week GTA 6 launched. Tap through the story, or read every card below.</p>
+  </header>
+
+  <section class="player" aria-label="Story player">
+    <div class="frame" id="frame" tabindex="0" aria-roledescription="story" aria-label="GTA 6 Week One story. Tap the right side or press the right arrow for the next card.">
+      <div class="canvas" id="canvas">
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <div class="slides" id="slides"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <span class="btn"><button type="button" id="prev">‹ Back</button></span>
+      <span class="count" id="count">1 / 14</span>
+      <span class="btn"><button type="button" id="play">Play</button></span>
+      <span class="btn"><button type="button" id="next">Next ›</button></span>
+      <span class="btn"><button type="button" id="sound" aria-pressed="true">Sound on</button></span>
+    </div>
+  </section>
+
+  <section class="all" aria-labelledby="all-h">
+    <h2 id="all-h">Every card</h2>
+    <p>The same story, all at once. Each card has its own link: add #aliens, #mandy or #louder to the page address.</p>
+    <div class="grid" id="all">
+
+      <article class="card cover p-dusk" id="start" data-dur="6">
+        <div class="art" aria-hidden="true"><div class="haze"></div><svg class="skyline"></svg></div>
+        <p class="eyebrow">Tsnip presents · 18–24 Nov 2026</p>
+        <div class="lockup" aria-label="GTA 6">
+          <span class="gta" aria-hidden="true">GTA</span>
+          <span class="disp six" aria-hidden="true"><span class="o">6</span><span class="k">6</span><span class="f">6</span></span>
+          <svg class="fronds" viewBox="0 0 150 130" aria-hidden="true" style="color: #1E0031"><use href="#tsPalm" x="-6" y="0" width="80" height="130"/><use href="#tsPalm" x="58" y="18" width="70" height="112"/></svg>
+        </div>
+        <h2 class="title">Week one<br>on Tsnip</h2>
+        <p class="lede">Thirteen years of waiting ended. Here's what 15 Indian channels and their chats clipped while it happened.</p>
+        <p class="stamp push">Tap to start ›</p>
+      </article>
+
+      <article class="card" id="world" data-dur="9">
+        <div class="art" aria-hidden="true"><div class="haze"></div><svg class="palm r" style="color: #0C0D1B"><use href="#tsPalm"/></svg></div>
+        <p class="eyebrow">The world · day one</p>
+        <p class="disp"><span class="o" aria-hidden="true">7.91M</span><span class="k" aria-hidden="true">7.91M</span><span class="f">7.91M</span></p>
+        <p class="lede">people were watching GTA 6 streams at the same moment on launch day.</p>
+        <ul class="stats">
+          <li class="stat"><b>4.5×</b><span>the previous record, Valorant's 1.74M</span></li>
+          <li class="stat"><b>420M</b><span>hours of GTA 6 streams watched in week one</span></li>
+          <li class="stat"><b>51M</b><span>posts about the game in seven days</span></li>
+          <li class="stat"><b>1,056</b><span>channels hit their highest viewership ever</span></li>
+        </ul>
+        <p class="note push">Streams Charts and Infegy. Tsnip's own numbers start on the next card.</p>
+      </article>
+
+      <article class="card p-violet" id="midnights" data-dur="11">
+        <p class="eyebrow">Two midnights</p>
+        <h2 class="h">GTA 6 launched twice in India</h2>
+        <div class="clock">
+          <p class="t">16:30<small>IST · 18 NOV</small></p>
+          <p class="body">Rockstar unlocked it at midnight in each time zone. New Zealand got there first, so streamers switched their consoles to New Zealand.</p>
+          <div class="msg"><span class="from">RakaZone Gaming</span><time>16:31</time><span class="say">rockstar intro</span></div>
+        </div>
+        <div class="clock">
+          <p class="t">00:00<small>IST · 19 NOV</small></p>
+          <p class="body">Then India's own midnight arrived.</p>
+          <div class="msg"><span class="from">Asuka Bae</span><time>00:00</time><span class="say">gta 6 starts</span></div>
+        </div>
+        <p class="note push">Seven and a half hours apart. Chat clipped both.</p>
+      </article>
+
+      <article class="card" id="countdown" data-dur="11">
+        <div class="art" aria-hidden="true"><svg class="skyline"></svg></div>
+        <p class="eyebrow">Before the game · 18 Nov</p>
+        <h2 class="h">Chat was clipping the countdown</h2>
+        <ul class="phone">
+          <li class="msg"><span class="from">Exellar</span><time>14:47</time><span class="say">test</span><span class="ctx">The first !ts of launch day, two hours early.</span></li>
+          <li class="msg"><span class="from">RakaZone Gaming</span><time>15:18</time><span class="say">timer reason</span><span class="ctx">Somebody had to explain the countdown.</span></li>
+          <li class="msg"><span class="from">Jimmy Gaming goes live</span><time>15:30</time><span class="say">EARLY ACCESS</span><span class="ctx">The exact minute 19 November began in Kiribati, the first place on Earth to reach it.</span></li>
+          <li class="msg"><span class="from">RakaZone Gaming</span><time>16:31</time><span class="say">rockstar intro</span><span class="ctx">And there it was.</span></li>
+        </ul>
+        <p class="note push">All times IST.</p>
+      </article>
+
+      <article class="card" id="surge" data-dur="11">
+        <p class="stamp">Record broken</p>
+        <p class="disp"><span class="o" aria-hidden="true">232</span><span class="k" aria-hidden="true">232</span><span class="f">232</span></p>
+        <p class="lede">moments saved on 19 November. The busiest day Tsnip has ever had.</p>
+        <svg class="chart" id="surgeChart" viewBox="0 0 338 150" role="img" aria-label="Moments saved per day from 21 October to 27 November 2026. Around 27 a day before launch, then 98 on 18 November and 232 on 19 November, above the old record of 177."></svg>
+        <ul class="stats">
+          <li class="stat"><b>3.3×</b><span>88.6 moments a day in launch week, against 26.7 in the four weeks before</span></li>
+        </ul>
+        <p class="note push">Moments per day, 21 Oct – 27 Nov. The old record was 177, on 20 Feb 2026.</p>
+      </article>
+
+      <article class="card p-dusk" id="clippers" data-dur="9">
+        <div class="art" aria-hidden="true"><div class="haze"></div><svg class="skyline"></svg></div>
+        <p class="eyebrow">More people clipping</p>
+        <p class="disp"><span class="o" aria-hidden="true">81</span><span class="k" aria-hidden="true">81</span><span class="f">81</span></p>
+        <p class="lede">different viewers typed !ts in launch week. In a usual week it's about 28.</p>
+        <ul class="stats">
+          <li class="stat"><b>2.8×</b><span>more people clipping than usual</span></li>
+          <li class="stat"><b>85%</b><span>of the week's moments came from GTA streams</span></li>
+          <li class="stat"><b>94%</b><span>of GTA moments got a name, not a bare !ts</span></li>
+          <li class="stat"><b>53</b><span>GTA streams across 15 channels</span></li>
+        </ul>
+      </article>
+
+      <article class="card" id="themes" data-dur="12">
+        <p class="eyebrow">What chat called it</p>
+        <h2 class="h">Lucia first. Then the cars.</h2>
+        <div class="themes" id="themeBars" role="img" aria-label="Named moments by theme: Lucia 26, cars boats and planes 25, Jason 23, cops and chases 11, bugs and crashes 10, aliens 9, Mandy 8, heists 7, showers 7, spotted 6."></div>
+        <p class="note push">Named moments on GTA streams, 18–24 Nov. Online, the story led too: 6.48M posts were about Lucia, Jason and the campaign.</p>
+      </article>
+
+      <article class="card p-violet" id="aliens" data-dur="13">
+        <p class="eyebrow">Side mission · 19–20 Nov</p>
+        <h2 class="h">The alien hunt</h2>
+        <p class="body">RakaZone's chat clipped GTA 6's hidden UFO Easter egg like a TV series.</p>
+        <div class="mission" aria-label="The Easter egg chain, as the guides describe it"><span>✓ UFO abduction</span><span>✓ Dream puzzle</span><span>✓ Research facility</span><span>✓ Free the alien</span></div>
+        <ul class="phone">
+          <li class="msg"><span class="from">RakaZone Gaming</span><time>19 Nov 21:43</time><span class="say">aliens in gta6</span></li>
+          <li class="msg"><span class="from">RakaZone Gaming</span><time>20 Nov 18:11</time><span class="say">nightmare alien</span><span class="ctx">The dream puzzle, a day later.</span></li>
+          <li class="msg"><span class="from">RakaZone Gaming</span><time>20:21</time><span class="say">Alien part 2 · aliens part3</span></li>
+          <li class="msg"><span class="from">RakaZone Gaming</span><time>20:25</time><span class="say">found real alien</span><span class="ctx">Then parts 4, 5 and 6 by 20:31.</span></li>
+        </ul>
+        <p class="note push">Nine alien moments in all, from RakaZone Gaming and BloodLine.</p>
+      </article>
+
+      <article class="card" id="spotted" data-dur="12">
+        <div class="art" aria-hidden="true"><svg class="palm l" style="color: #0C0D1B"><use href="#tsPalm"/></svg></div>
+        <p class="eyebrow">Spotted in Vice City</p>
+        <h2 class="h">Chat's field notes</h2>
+        <ul class="phone">
+          <li class="msg"><span class="from">RakaZone Gaming</span><time>18 Nov 17:13</time><span class="say">vijay maliya spotted</span></li>
+          <li class="msg"><span class="from">RakaZone Gaming</span><time>17:23 · 17:38</time><span class="say">dinasuar spotted · saap bhai</span></li>
+          <li class="msg"><span class="from">lavenizz</span><time>19 Nov 17:09</time><span class="say">bigfoot spotted</span><span class="ctx">GTA 6 hides a Skunk Ape, Florida's Bigfoot, as an Easter egg.</span></li>
+          <li class="msg"><span class="from">RakaZone Gaming</span><time>19 Nov 22:54</time><span class="say">train heist</span></li>
+          <li class="msg"><span class="from">RakaZone Gaming</span><time>20 Nov 16:25</time><span class="say">free polar bear</span><span class="ctx">The activist polar-bear scene was one of launch week's most shared clips.</span></li>
+        </ul>
+      </article>
+
+      <article class="card p-violet" id="mandy" data-dur="12">
+        <p class="eyebrow">Mandy, fact-checked</p>
+        <p class="disp sm"><span class="o" aria-hidden="true">481K</span><span class="k" aria-hidden="true">481K</span><span class="f">481K</span></p>
+        <p class="lede">posts about one scene: Jason fixing Mandy's sink in the Pipework mission.</p>
+        <ul class="phone">
+          <li class="msg"><span class="from">Asuka Bae</span><time>19 Nov 13:57</time><span class="say">mandy in bikini</span></li>
+          <li class="msg"><span class="from">Asuka Bae</span><time>14:00</time><span class="say">asuka bhi mandy paglu</span></li>
+          <li class="msg"><span class="from">RakaZone Gaming</span><time>15:08</time><span class="say">aaj special guest mandy ❤️</span></li>
+        </ul>
+        <div class="myth push">
+          <p><b>Myth:</b> Mandy's shower scene. There isn't one. The shower was Jason's, and chat clipped that too.</p>
+          <div class="msg"><span class="from">Asuka Bae</span><time>19 Nov 01:31</time><span class="say">jason shower</span></div>
+        </div>
+      </article>
+
+      <article class="card" id="stars" data-dur="11">
+        <div class="art" aria-hidden="true"><div class="haze"></div><svg class="skyline"></svg></div>
+        <p class="eyebrow">Wanted level</p>
+        <div class="stars" role="img" aria-label="Five of six wanted stars">
+          <svg style="color: #FFF1DC" fill="currentColor"><use href="#tsStar"/></svg>
+          <svg style="color: #FFF1DC" fill="currentColor"><use href="#tsStar"/></svg>
+          <svg style="color: #FFF1DC" fill="currentColor"><use href="#tsStar"/></svg>
+          <svg style="color: #FFF1DC" fill="currentColor"><use href="#tsStar"/></svg>
+          <svg style="color: #FFF1DC" fill="currentColor"><use href="#tsStar"/></svg>
+          <svg fill="none" stroke="#FFA948" stroke-width="1.6"><use href="#tsStar"/></svg>
+          <span class="lbl">5 / 6</span>
+        </div>
+        <h2 class="h">The internet chased six stars. Our chats stopped at five.</h2>
+        <p class="body">Six stars sends the military after you. On 24 Nov a Japanese VTuber escaped it through a hidden Vice City portal, and the clip went around the world.</p>
+        <ul class="phone">
+          <li class="msg"><span class="from">Jimmy Gaming</span><time>18 Nov 17:25</time><span class="say">GTA 6 COPS ARE NOT STRICT</span></li>
+          <li class="msg"><span class="from">RakaZone Gaming</span><time>18:16 · 18:17</time><span class="say">pakda gya · 1st chase</span></li>
+          <li class="msg"><span class="from">RakaZone Gaming</span><time>20 Nov 17:09</time><span class="say">5 stars</span><span class="ctx">The highest any chat on Tsnip got.</span></li>
+        </ul>
+      </article>
+
+      <article class="card p-violet" id="creator" data-dur="12">
+        <p class="eyebrow">Creator of the week</p>
+        <h2 class="cname">RakaZone<br>Gaming</h2>
+        <p class="quote">“found real alien”</p>
+        <div class="cash"><b>+889,791</b><span class="note">views on GTA 6 Part 1, the most-clipped GTA stream on Tsnip (52 moments)</span></div>
+        <ul class="stats">
+          <li class="stat"><b>8.5×</b><span>his usual week: 134 moments, against about 16</span></li>
+          <li class="stat"><b>3.1×</b><span>median views per stream: 111K before, 340K in launch week</span></li>
+          <li class="stat"><b>14</b><span>people clipped his streams, against 6 in the whole month before</span></li>
+        </ul>
+        <p class="tag push">India · YouTube Live · Most moments overall: lavenizz, 248</p>
+      </article>
+
+      <article class="card" id="louder" data-dur="14">
+        <p class="eyebrow">The honest one</p>
+        <h2 class="h sm">GTA made every chat louder. It didn't make every channel bigger.</h2>
+        <table class="tbl" id="louderTable">
+          <thead><tr><th scope="col">Channel</th><th scope="col">Chat</th><th scope="col">Views</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="note push">Launch week vs the 4 weeks before: moments a week, and median views per stream. Same week, IShowSpeed's launch stream passed 65M views, CarryMinati's ~17M, Mythpat's ~15M.</p>
+      </article>
+
+      <article class="card p-dusk" id="tsnip" data-dur="10">
+        <div class="art" aria-hidden="true"><div class="haze"></div><svg class="skyline"></svg><svg class="palm r" style="color: #0C0D1B"><use href="#tsPalm"/></svg></div>
+        <p class="stamp big">Mission passed</p>
+        <p class="disp sm"><span class="o" aria-hidden="true">53/53</span><span class="k" aria-hidden="true">53/53</span><span class="f">53/53</span></p>
+        <p class="lede">GTA streams got their timestamps comment.</p>
+        <ul class="stats">
+          <li class="stat"><b>10 min</b><span>median wait from the stream ending to the comment</span></li>
+          <li class="stat"><b>620</b><span>moments saved in seven days</span></li>
+          <li class="stat"><b>232</b><span>on 19 November, a new record</span></li>
+        </ul>
+        <p class="lede push">Free. Open source. No YouTube login.</p>
+        <p class="note"><a href="https://github.com/jaypatel208/tsnip">github.com/jaypatel208/tsnip</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <footer class="sources">
+    <h2>Sources</h2>
+    <p>Tsnip's numbers come from its own database: moments saved with !ts between 18 Nov 00:00 and 25 Nov 00:00 IST, compared with 21 Oct – 17 Nov. Views are YouTube's current counts. Viewers' names are left out; chat lines are quoted as typed.</p>
+    <ul>
+      <li><a href="https://streamscharts.com/news/gta-6-day1-recap">Streams Charts: GTA 6's first 24 hours</a> (7.91M peak, Valorant 1.74M)</li>
+      <li><a href="https://streamscharts.com/news/gta6-livestreaming-week-after-launch">Streams Charts: GTA 6's first week</a> (420M hours, 1,056 record peaks)</li>
+      <li><a href="https://streamscharts.com/news/gta-6s-most-viewed-youtube-streams">Streams Charts: most-viewed YouTube launch streams</a> and <a href="https://www.thereelstars.com/news/gta-6-takes-over-global-streaming-as-carryminati-and-mythpat-make-it-to-the-top/">The Reel Stars</a> (IShowSpeed, CarryMinati, Mythpat; figures approximate)</li>
+      <li><a href="https://www.infegy.com/insight-brief/top-five-social-trends-from-gta-6-week-one">Infegy: top five social trends from GTA 6's week one</a> (51.35M posts, 6.48M story posts, 481K on Mandy)</li>
+      <li><a href="https://maketecheasier.com/gta-6-unlock-times-midnight-local/">Make Tech Easier: midnight local unlock, New Zealand first</a> and <a href="https://www.vice.com/en/article/gta-6-new-zealand-trick/">Vice: the New Zealand trick</a></li>
+      <li><a href="https://intoindiegames.com/walkthroughs/tips-tricks/grand-theft-auto-6-secret-ufo-alien-facility-abduction-easter-egg/">Into Indie Games: the UFO Easter egg chain</a></li>
+      <li><a href="https://www.thetechbasket.com/gta-6-easter-eggs-secrets/">The Tech Basket: UFOs, Skunk Ape and more</a></li>
+      <li><a href="https://www.keengamer.com/articles/news/gta-6s-mandy-goes-viral-on-launch-day-after-pipework-scene/">KeenGamer: Mandy goes viral on launch day</a> and <a href="https://games.gg/grand-theft-auto-vi/guides/gta-6-mandy-sink-scene-unblurred-is-it-blurred-or-censored/">games.gg: what the scene shows</a></li>
+      <li><a href="https://www.dexerto.com/gta/japanese-vtuber-actually-escapes-gta-6s-impossible-6-star-wanted-level-3431071/">Dexerto: a VTuber escapes the six-star wanted level</a></li>
+      <li><a href="https://americanalmanac.com/gta-6-players-send-activist-mauling-scenes-viral-after-launch/">American Almanac: the polar-bear scene goes viral</a></li>
+      <li>Design references: <a href="https://gtavi-designs.com/">GTA VI's palette, measured</a>, <a href="https://fontalternatives.com/blog/gta-6-font/">free alternatives to GTA's fonts</a></li>
+    </ul>
+    <p>A fan-made page. Not affiliated with Rockstar Games; no Rockstar artwork, logos or fonts are used. GTA and Grand Theft Auto are trademarks of Take-Two Interactive.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, text) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  // ---- skyline silhouettes (same city on every card) ----
+  function skyline(svg) {
+    svg.setAttribute("viewBox", "0 0 390 64"); svg.setAttribute("preserveAspectRatio", "none");
+    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var x = 0;
+    while (x < 390) {
+      var w = 14 + Math.floor(rnd() * 22), h = 14 + Math.floor(rnd() * 46);
+      svg.appendChild(el("rect", { x: x, y: 64 - h, width: w, height: h, fill: "#0C0D1B" }));
+      for (var wy = 64 - h + 5; wy < 60; wy += 7) for (var wx = x + 3; wx < x + w - 3; wx += 6)
+        if (rnd() > .78) svg.appendChild(el("rect", { x: wx, y: wy, width: 2, height: 2, fill: rnd() > .5 ? "#FF9EC4" : "#FFA948", "fill-opacity": .55 }));
+      x += w + 1;
+    }
+  }
+
+  // ---- surge chart: moments per day, 21 Oct – 27 Nov 2026 ----
+  var days = [41,52,18,49,43,30,32,27,13,19,29,6,11,12,18,55,13,16,41,26,32,18,10,36,35,27,26,13,98,232,86,59,54,40,51,58,35,44];
+  function surge(svg) {
+    var W = 338, top = 12, base = 126, n = days.length, slot = W / n, w = slot * .68, max = 240;
+    var y = function (v) { return base - v / max * (base - top); };
+    svg.appendChild(el("line", { x1: 0, x2: W, y1: y(177), y2: y(177), stroke: "#CC46A0", "stroke-width": 1.5, "stroke-dasharray": "4 3" }));
+    svg.appendChild(el("text", { x: 0, y: y(177) - 5, fill: "#FFF1DC", "font-family": "Inter, sans-serif", "font-size": 11, "font-weight": 600 }, "old record 177"));
+    days.forEach(function (v, i) {
+      var launch = i >= 28 && i <= 34;
+      svg.appendChild(el("rect", { x: i * slot + (slot - w) / 2, y: y(v), width: w, height: base - y(v), fill: launch ? "url(#tsSunsetV)" : "#4A4B78" }));
+    });
+    svg.appendChild(el("text", { x: 29 * slot + slot + 4, y: y(232) + 10, fill: "#FFA948", "font-family": "Inter, sans-serif", "font-size": 11, "font-weight": 700 }, "232 · 19 Nov"));
+    svg.appendChild(el("line", { x1: 0, x2: W, y1: base + .5, y2: base + .5, stroke: "#FFF1DC", "stroke-opacity": .5 }));
+    [[0, "21 Oct", "start"], [11, "1 Nov", "start"], [28, "18 Nov", "start"]].forEach(function (l) {
+      svg.appendChild(el("text", { x: l[0] * slot, y: base + 16, fill: "#FFF1DC", "font-family": "Inter, sans-serif", "font-size": 11, "text-anchor": l[2] }, l[1]));
+    });
+    svg.appendChild(el("text", { x: W, y: base + 16, fill: "#FFF1DC", "font-family": "Inter, sans-serif", "font-size": 11, "text-anchor": "end" }, "27 Nov"));
+  }
+
+  // ---- theme bars ----
+  var themes = [["Lucia",26],["Cars, boats, planes",25],["Jason",23],["Cops & chases",11],["Bugs & crashes",10],["Aliens",9],["Mandy",8],["Heists",7],["Showers",7],["Spotted",6]];
+  function themeBars(box) {
+    themes.forEach(function (t) {
+      var row = document.createElement("div"); row.className = "trow";
+      var name = document.createElement("span"); name.textContent = t[0];
+      var bar = document.createElement("span"); bar.className = "bar";
+      var fillEl = document.createElement("i"); fillEl.style.width = (t[1] / 26 * 100) + "%"; bar.appendChild(fillEl);
+      var num = document.createElement("b"); num.textContent = t[1];
+      row.appendChild(name); row.appendChild(bar); row.appendChild(num); box.appendChild(row);
+    });
+  }
+
+  // ---- louder table: chat x and views x, log bars from 0.5x to 16x ----
+  var rows = [
+    ["RakaZone Gaming", 8.5, "8.5×", 3.1, "3.1×"],
+    ["lavenizz", 5.4, "5.4×", 0.8, "0.8×"],
+    ["Asuka Bae", 36, "36×", 1.4, "1.4×"],
+    ["Jimmy Gaming", 3.6, "3.6×", 1.2, "1.2×"],
+    ["PerkysCalling", 3.2, "3.2×", 1.0, "1.0×"],
+    ["Vib n Ric", 2.3, "2.3×", 0.7, "0.7×"],
+    ["fa2", 1.5, "1.5×", 0.7, "0.7×"],
+    ["Divyo", 148, "1 → 37", 0.8, "0.8×"]
+  ];
+  function pct(m) { var l = Math.max(-1, Math.min(4, Math.log2(m))); return (l + 1) / 5 * 100; }
+  function cell(m, label, kind) {
+    var td = document.createElement("td"); td.className = "x";
+    var v = document.createElement("span");
+    v.className = "v " + (kind === "c" ? "up" : m > 1.05 ? "pk" : "dn");
+    v.textContent = label;
+    var mini = document.createElement("span"); mini.className = "mini " + kind;
+    var i = document.createElement("i"); i.style.width = pct(m) + "%"; mini.appendChild(i);
+    td.appendChild(v); td.appendChild(mini); return td;
+  }
+  function louder(table) {
+    var body = table.querySelector("tbody");
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var name = document.createElement("td"); name.textContent = r[0];
+      tr.appendChild(name); tr.appendChild(cell(r[1], r[2], "c")); tr.appendChild(cell(r[3], r[4], "w"));
+      body.appendChild(tr);
+    });
+  }
+
+  function fill(root) {
+    root.querySelectorAll("svg.skyline").forEach(skyline);
+    var s = root.querySelector("[data-chart=surge]"); if (s) surge(s);
+    var t = root.querySelector("[data-chart=themes]"); if (t) themeBars(t);
+    var l = root.querySelector("[data-chart=louder]"); if (l) louder(l);
+  }
+
+
+  // ---- music: an original 80s synthwave loop made with Web Audio (no files, no licence) ----
+  function Music() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx, master, echo, noise, timer = null, nextTime = 0, step = 0;
+    var wanted = false, on = false, muted = false, count = 0;
+    try { muted = localStorage.getItem("tsnipMute") === "1"; } catch (e) {}
+    var S16 = 60 / 96 / 4; // a sixteenth note at 96 BPM
+    var chords = [[53, 56, 60], [49, 53, 56], [56, 60, 63], [51, 55, 58]]; // Fm Db Ab Eb
+    var roots = [41, 37, 44, 39];
+    function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function setup() {
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0;
+      var comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+      echo = ctx.createDelay(1); echo.delayTime.value = S16 * 3;
+      var fb = ctx.createGain(); fb.gain.value = .35; var wet = ctx.createGain(); wet.gain.value = .3;
+      echo.connect(fb); fb.connect(echo); echo.connect(wet); wet.connect(master);
+      noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    function env(g, t, peak, dur) {
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + .006);
+      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    }
+    function pad(t, chord, len) {
+      chord.forEach(function (m) {
+        [-8, 8].forEach(function (det) {
+          var o = ctx.createOscillator(); o.type = "sawtooth"; o.frequency.value = hz(m); o.detune.value = det;
+          var f = ctx.createBiquadFilter(); f.type = "lowpass";
+          f.frequency.setValueAtTime(650, t); f.frequency.linearRampToValueAtTime(1500, t + len / 2); f.frequency.linearRampToValueAtTime(800, t + len);
+          var g = ctx.createGain();
+          g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.03, t + .6);
+          g.gain.setValueAtTime(.03, t + len - .4); g.gain.linearRampToValueAtTime(.0001, t + len);
+          o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t + len + .05); count++;
+        });
+      });
+    }
+    function tone(t, m, type, peak, dur, toEcho, cutoff) {
+      var o = ctx.createOscillator(); o.type = type; o.frequency.value = hz(m);
+      var g = ctx.createGain(); env(g, t, peak, dur);
+      var out = g;
+      if (cutoff) { var f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = cutoff; o.connect(f); f.connect(g); } else o.connect(g);
+      out.connect(master); if (toEcho) out.connect(echo);
+      o.start(t); o.stop(t + dur + .02); count++;
+    }
+    function kick(t) {
+      var o = ctx.createOscillator(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + .18);
+      var g = ctx.createGain(); env(g, t, .55, .3); o.connect(g); g.connect(master); o.start(t); o.stop(t + .32); count++;
+    }
+    function hit(t, type, freq, peak, dur) {
+      var s = ctx.createBufferSource(); s.buffer = noise;
+      var f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq;
+      var g = ctx.createGain(); env(g, t, peak, dur);
+      s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + .02); count++;
+    }
+    function schedule() {
+      while (nextTime < ctx.currentTime + .12) {
+        var bar = Math.floor(step / 16) % 4, s = step % 16, t = nextTime, c = chords[bar];
+        if (s === 0) pad(t, c, S16 * 16);
+        if (s % 2 === 0) tone(t, roots[bar] + (s % 4 === 2 ? 12 : 0), "sawtooth", .15, S16 * 1.8, false, 420);
+        tone(t, c[[0, 1, 2, 1][s % 4]] + 12, "triangle", .06, S16 * 1.5, true);
+        if (s % 8 === 0) kick(t);
+        if (s === 4 || s === 12) hit(t, "bandpass", 1800, .12, .16);
+        if (s % 2 === 1) hit(t, "highpass", 7000, .03, .05);
+        nextTime += S16; step++;
+      }
+    }
+    function fadeTo(v, secs) {
+      var now = ctx.currentTime;
+      master.gain.cancelScheduledValues(now);
+      master.gain.setValueAtTime(master.gain.value, now);
+      master.gain.linearRampToValueAtTime(v, now + secs);
+    }
+    function start() {
+      if (!AC || muted) return;
+      if (!ctx) setup();
+      ctx.resume();
+      if (!timer) { nextTime = ctx.currentTime + .05; timer = setInterval(schedule, 25); }
+      fadeTo(.3, 2.5); on = true;
+    }
+    function stop(secs) {
+      if (!ctx || !on) return;
+      on = false; fadeTo(0, secs);
+      setTimeout(function () { if (!on && timer) { clearInterval(timer); timer = null; ctx.suspend(); } }, secs * 1000 + 150);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (!ctx || !on) return;
+      if (document.hidden) ctx.suspend(); else ctx.resume();
+    });
+    return {
+      want: function () { wanted = true; start(); },
+      release: function (secs) { wanted = false; stop(secs || 2); },
+      muted: function () { return muted; },
+      setMuted: function (m) {
+        muted = m;
+        try { localStorage.setItem("tsnipMute", m ? "1" : "0"); } catch (e) {}
+        if (m) stop(.4); else if (wanted) start();
+      },
+      state: function () { return { ctx: ctx ? ctx.state : "none", notes: count, on: on }; }
+    };
+  }
+  var music = Music();
+
+  var grid = document.getElementById("all");
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  var chartIds = { surgeChart: "surge", themeBars: "themes", louderTable: "louder" };
+  Object.keys(chartIds).forEach(function (id) { var n = document.getElementById(id); if (n) n.setAttribute("data-chart", chartIds[id]); });
+
+  // ---- player: clone each card (ids removed) before the grid is filled ----
+  var frame = document.getElementById("frame"), canvas = document.getElementById("canvas");
+  var slides = document.getElementById("slides"), barsBox = document.getElementById("bars");
+  var count = document.getElementById("count"), playBtn = document.getElementById("play");
+  var keys = cards.map(function (c) { return c.id; });
+  var clones = cards.map(function (c) {
+    var k = c.cloneNode(true);
+    k.removeAttribute("id");
+    k.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+    k.setAttribute("aria-hidden", "true");
+    slides.appendChild(k);
+    fill(k);
+    var seg = document.createElement("span"); seg.appendChild(document.createElement("i")); barsBox.appendChild(seg);
+    return k;
+  });
+  cards.forEach(fill);
+  var segs = barsBox.querySelectorAll("span"), fills = barsBox.querySelectorAll("i");
+
+  function fit() { canvas.style.transform = "scale(" + (frame.clientWidth / 390) + ")"; }
+  fit();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(frame); else window.addEventListener("resize", fit);
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var idx = 0, playing = false, held = false, elapsed = 0, last = 0;
+  function dur(i) { return (parseFloat(cards[i].getAttribute("data-dur")) || 9) * 1000; }
+  function paint() {
+    for (var i = 0; i < fills.length; i++) {
+      fills[i].style.width = i < idx ? "100%" : i > idx ? "0%" : Math.min(100, elapsed / dur(idx) * 100) + "%";
+      segs[i].classList.toggle("done", i < idx);
+    }
+  }
+  function show(i, keepHash) {
+    idx = Math.max(0, Math.min(clones.length - 1, i));
+    clones.forEach(function (c, j) { c.classList.toggle("on", j === idx); c.setAttribute("aria-hidden", j === idx ? "false" : "true"); });
+    clones[idx].scrollTop = 0;
+    if (idx === clones.length - 1) music.release(4);
+    elapsed = 0; count.textContent = (idx + 1) + " / " + clones.length; paint();
+    if (!keepHash) { try { history.replaceState(null, "", "#" + keys[idx]); } catch (e) {} }
+  }
+  function setPlaying(p) { playing = p && !reduce; playBtn.textContent = playing ? "Pause" : "Play"; last = 0; }
+  function next() { if (idx < clones.length - 1) show(idx + 1); else setPlaying(false); }
+  function prev() { show(idx - 1); }
+  function tick(t) {
+    if (playing && !held && !document.hidden) {
+      if (last) elapsed += t - last;
+      if (elapsed >= dur(idx)) next(); else paint();
+    }
+    last = t;
+    requestAnimationFrame(tick);
+  }
+
+  var downX = 0, downY = 0, downT = 0, pressing = false;
+  frame.addEventListener("pointerdown", function (e) {
+    if (e.target.closest("a, button")) return;
+    pressing = true; downX = e.clientX; downY = e.clientY; downT = Date.now(); held = true;
+  });
+  frame.addEventListener("pointerup", function (e) {
+    if (!pressing) return;
+    pressing = false; held = false;
+    var dx = e.clientX - downX, dy = e.clientY - downY, long = Date.now() - downT > 350;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { music.want(); dx < 0 ? next() : prev(); setPlaying(true); return; }
+    if (long || Math.abs(dy) > 12) return;
+    var r = frame.getBoundingClientRect();
+    music.want();
+    if (e.clientX - r.left < r.width / 3) prev(); else next();
+    setPlaying(true);
+  });
+  frame.addEventListener("pointercancel", function () { pressing = false; held = false; });
+  frame.addEventListener("pointerleave", function () { pressing = false; held = false; });
+  frame.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { music.want(); next(); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { prev(); e.preventDefault(); }
+    else if (e.key === " ") { setPlaying(!playing); e.preventDefault(); }
+  });
+  document.getElementById("next").addEventListener("click", function () { music.want(); next(); });
+  document.getElementById("prev").addEventListener("click", function () { prev(); });
+  playBtn.addEventListener("click", function () {
+    if (!playing && idx === clones.length - 1) show(0);
+    setPlaying(!playing);
+    if (playing) music.want(); else music.release(2);
+  });
+  var soundBtn = document.getElementById("sound");
+  function paintSound() { var m = music.muted(); soundBtn.textContent = m ? "Sound off" : "Sound on"; soundBtn.setAttribute("aria-pressed", m ? "false" : "true"); }
+  soundBtn.addEventListener("click", function () { music.setMuted(!music.muted()); paintSound(); });
+  paintSound();
+  if (reduce) playBtn.parentNode.hidden = true;
+
+  function fromHash() { var i = keys.indexOf((location.hash || "").slice(1)); if (i >= 0) show(i, true); }
+  window.addEventListener("hashchange", fromHash);
+  show(0, true);
+  fromHash();
+  window.__story = { show: show, slides: clones, keys: keys, music: music };
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
