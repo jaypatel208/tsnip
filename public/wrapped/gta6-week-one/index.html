@@ -67,7 +67,7 @@ a { color: inherit; }
   max-width: 1180px; margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 28px 64px;
+  padding-block: 28px 120px;
   display: grid; gap: 44px;
 }
 .masthead { display: grid; gap: 6px; }
@@ -81,22 +81,71 @@ a { color: inherit; }
   position: relative; width: min(100%, 430px, calc((100dvh - 150px) * 390 / 693)); min-width: 280px;
   aspect-ratio: 390 / 693; background: var(--ink); overflow: hidden;
   clip-path: polygon(0 0, 100% 0, 100% 97.4%, 0 100%);
-  touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent; cursor: pointer;
 }
 .canvas { position: absolute; left: 0; top: 0; width: 390px; height: 693px; transform-origin: 0 0; }
-.bars { position: absolute; z-index: 5; left: 14px; right: 14px; top: 12px; display: flex; gap: 4px; }
+.bars { position: absolute; z-index: 6; left: 12px; right: 12px; top: 10px; display: flex; gap: 4px; pointer-events: none; }
 .bars span { flex: 1; height: 4px; background: rgba(255, 241, 220, .25); overflow: hidden; }
 .bars i { display: block; height: 100%; width: 0; background: var(--flamingo); }
 .bars span.done i { background: var(--cream); }
 .slides .card { position: absolute; inset: 0; visibility: hidden; overflow-y: auto; padding-top: 38px; clip-path: none; }
 .slides .card.on { visibility: visible; }
+/* the inline player is a poster: a play badge says "this plays" */
+.poster-play {
+  position: absolute; z-index: 6; left: 80%; top: 41%; transform: translate(-50%, -50%);
+  width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; pointer-events: none;
+  background: var(--cream); box-shadow: 5px 5px 0 var(--flamingo), 0 0 0 10px rgba(255, 241, 220, .16);
+}
+.poster-play svg { width: 30px; height: 30px; margin-left: 5px; }
+.topbar { position: absolute; z-index: 7; top: 22px; right: 6px; display: none; gap: 2px; }
+.icon {
+  width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(17, 18, 34, .62); color: var(--cream); cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.icon svg { width: 22px; height: 22px; }
+.icon .on-muted { display: none; }
+.icon[aria-pressed="true"] .on-muted { display: block; }
+.icon[aria-pressed="true"] .on-sound { display: none; }
+/* immersive: the story takes over the screen, like Instagram Stories */
+body.story-open { overflow: hidden; }
+.player.immersive .frame {
+  position: fixed; inset: 0; z-index: 100; width: 100vw; height: 100vh; height: 100dvh; min-width: 0;
+  aspect-ratio: auto; clip-path: none; cursor: default; touch-action: none; overscroll-behavior: contain;
+  background-color: var(--ink); background-image: linear-gradient(189deg, #1F1F38 0.55%, #18182D 30.38%, #111222 65.19%, #0C0D1B 100%);
+}
+.player.immersive .bars { top: calc(10px + env(safe-area-inset-top, 0px)); }
+.player.immersive .topbar { display: flex; top: calc(20px + env(safe-area-inset-top, 0px)); }
+/* each card is a scroll container, so the frame's touch-action doesn't reach
+   inside it: without this the browser takes vertical swipes as a scroll */
+.player.immersive .slides .card { padding-top: var(--padtop, 76px); touch-action: none; }
+.player.immersive .poster-play { display: none; }
+/* on the poster the floating Play button says it; the story keeps "Tap to start" */
+.player:not(.immersive) .slides .cover .stamp { visibility: hidden; }
+.player.immersive .controls { visibility: hidden; }
 .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; align-items: center; }
 .btn { filter: drop-shadow(4px 4px 0 var(--flamingo)); }
 .btn button {
   font: 800 14px/1 var(--body); letter-spacing: .1em; text-transform: uppercase;
-  color: var(--ink); background: var(--cream); border: 0; padding: 12px 18px 11px; cursor: pointer;
+  color: var(--ink); background: var(--cream); border: 0; padding: 0 18px; min-height: 48px; min-width: 48px; cursor: pointer;
   clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
+/* floating play button: the one thing to press */
+.fab {
+  position: fixed; z-index: 50; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  filter: drop-shadow(5px 5px 0 var(--flamingo));
+}
+.fab button {
+  display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 28px 2px; border: 0; cursor: pointer; white-space: nowrap;
+  font: 900 23px/1 var(--stamp); text-transform: uppercase; letter-spacing: .02em; color: var(--ink); background: var(--cream);
+  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.fab button:hover { background: var(--amber); }
+.fab svg { width: 18px; height: 18px; }
+body.story-open .fab { display: none; }
 .btn button:hover { background: var(--amber); }
 .count { font: 700 14px/1 var(--body); color: var(--soft); min-width: 5ch; text-align: center; font-variant-numeric: tabular-nums; }
 
@@ -208,7 +257,7 @@ a { color: inherit; }
 .trow b { font: 400 18px/1 var(--head); color: var(--amber); text-align: right; }
 .tbl { width: 100%; border-collapse: collapse; font: 600 14.5px/1.2 var(--body); }
 .tbl th { font: 700 12px/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); text-align: left; padding: 0 0 8px; }
-.tbl td { padding: 6px 0; border-top: 1px solid rgba(255, 241, 220, .12); color: var(--cream); vertical-align: middle; }
+.tbl td { padding: 5px 0; border-top: 1px solid rgba(255, 241, 220, .12); color: var(--cream); vertical-align: middle; }
 .tbl td.x { width: 84px; }
 .tbl .v { display: block; font: 400 18px/1 var(--head); font-variant-numeric: tabular-nums; }
 .tbl .v.up { color: var(--amber); }
@@ -273,20 +322,31 @@ a { color: inherit; }
   </header>
 
   <section class="player" aria-label="Story player">
-    <div class="frame" id="frame" tabindex="0" aria-roledescription="story" aria-label="GTA 6 Week One story. Tap the right side or press the right arrow for the next card.">
+    <div class="frame" id="frame" tabindex="0" aria-roledescription="story" aria-label="GTA 6 Week One story. Opens full screen. Tap the right side or press the right arrow for the next card, the left side to go back, swipe down or press Escape to close.">
       <div class="canvas" id="canvas">
-        <div class="bars" id="bars" aria-hidden="true"></div>
         <div class="slides" id="slides"></div>
       </div>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <div class="topbar" id="topbar">
+        <button type="button" class="icon" id="mute" aria-label="Mute music" aria-pressed="false">
+          <svg class="on-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <svg class="on-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+        </button>
+        <button type="button" class="icon" id="close" aria-label="Close story">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111222" d="M6 4l15 8-15 8z"/></svg></div>
     </div>
     <div class="controls">
       <span class="btn"><button type="button" id="prev">‹ Back</button></span>
       <span class="count" id="count">1 / 14</span>
-      <span class="btn"><button type="button" id="play">Play</button></span>
+      <span class="btn"><button type="button" id="play">▶ Play</button></span>
       <span class="btn"><button type="button" id="next">Next ›</button></span>
       <span class="btn"><button type="button" id="sound" aria-pressed="true">Sound on</button></span>
     </div>
   </section>
+  <div class="fab"><button type="button" id="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4l15 8-15 8z"/></svg><span id="fabLabel">Play the story</span></button></div>
 
   <section class="all" aria-labelledby="all-h">
     <h2 id="all-h">Every card</h2>
@@ -383,7 +443,7 @@ a { color: inherit; }
       <article class="card p-violet" id="aliens" data-dur="13">
         <p class="eyebrow">Side mission · 19–20 Nov</p>
         <h2 class="h">The alien hunt</h2>
-        <p class="body">RakaZone's chat clipped GTA 6's hidden UFO Easter egg like a TV series.</p>
+        <p class="body">RakaZone's chat clipped GTA 6's hidden UFO Easter egg like a TV series: nine alien moments in all.</p>
         <div class="mission" aria-label="The Easter egg chain, as the guides describe it"><span>✓ UFO abduction</span><span>✓ Dream puzzle</span><span>✓ Research facility</span><span>✓ Free the alien</span></div>
         <ul class="phone">
           <li class="msg"><span class="from">RakaZone Gaming</span><time>19 Nov 21:43</time><span class="say">aliens in gta6</span></li>
@@ -391,7 +451,6 @@ a { color: inherit; }
           <li class="msg"><span class="from">RakaZone Gaming</span><time>20:21</time><span class="say">Alien part 2 · aliens part3</span></li>
           <li class="msg"><span class="from">RakaZone Gaming</span><time>20:25</time><span class="say">found real alien</span><span class="ctx">Then parts 4, 5 and 6 by 20:31.</span></li>
         </ul>
-        <p class="note push">Nine alien moments in all, from RakaZone Gaming and BloodLine.</p>
       </article>
 
       <article class="card" id="spotted" data-dur="12">
@@ -463,7 +522,7 @@ a { color: inherit; }
           <thead><tr><th scope="col">Channel</th><th scope="col">Chat</th><th scope="col">Views</th></tr></thead>
           <tbody></tbody>
         </table>
-        <p class="note push">Launch week vs the 4 weeks before: moments a week, and median views per stream. Same week, IShowSpeed's launch stream passed 65M views, CarryMinati's ~17M, Mythpat's ~15M.</p>
+        <p class="note push">Launch week vs the 4 weeks before. Same week, IShowSpeed's launch stream passed 65M views and CarryMinati's ~17M.</p>
       </article>
 
       <article class="card p-dusk" id="tsnip" data-dur="10">
@@ -725,13 +784,32 @@ a { color: inherit; }
   cards.forEach(fill);
   var segs = barsBox.querySelectorAll("span"), fills = barsBox.querySelectorAll("i");
 
-  function fit() { canvas.style.transform = "scale(" + (frame.clientWidth / 390) + ")"; }
-  fit();
+  var player = document.querySelector(".player"), topbar = document.getElementById("topbar");
+  function fit() {
+    var W = frame.clientWidth, H = frame.clientHeight;
+    var sc = Math.min(W / 390, H / 693), colL = (W - 390 * sc) / 2;
+    canvas.style.height = Math.max(693, H / sc) + "px";
+    canvas.style.left = colL + "px";
+    canvas.style.transform = "scale(" + sc + ")";
+    barsBox.style.left = (colL + 12) + "px"; barsBox.style.right = (colL + 12) + "px";
+    // with room beside the column (landscape, desktop) the buttons sit outside it,
+    // so cards only need to clear the progress bars
+    var beside = colL >= 60;
+    topbar.style.right = (beside ? colL - 54 : colL + 6) + "px";
+    if (immersive) {
+      var top = frame.getBoundingClientRect().top;
+      var below = (beside ? barsBox : topbar).getBoundingClientRect().bottom - top;
+      canvas.style.setProperty("--padtop", Math.ceil((below + 14) / sc) + "px");
+    }
+  }
+  var immersive = false, pushed = false, wentFull = false, ended = false;
+  // closing pops our history entry asynchronously; reopening before that lands must wait for it
+  var backPending = false, pushAfterBack = false;
   if (window.ResizeObserver) new ResizeObserver(fit).observe(frame); else window.addEventListener("resize", fit);
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var idx = 0, playing = false, held = false, elapsed = 0, last = 0;
-  function dur(i) { return (parseFloat(cards[i].getAttribute("data-dur")) || 9) * 1000; }
+  var idx = 0, playing = false, held = false, elapsed = 0, last = 0, fast = false;
+  function dur(i) { return fast ? 60 : (parseFloat(cards[i].getAttribute("data-dur")) || 9) * 1000; }
   function paint() {
     for (var i = 0; i < fills.length; i++) {
       fills[i].style.width = i < idx ? "100%" : i > idx ? "0%" : Math.min(100, elapsed / dur(idx) * 100) + "%";
@@ -744,11 +822,55 @@ a { color: inherit; }
     clones[idx].scrollTop = 0;
     if (idx === clones.length - 1) music.release(4);
     elapsed = 0; count.textContent = (idx + 1) + " / " + clones.length; paint();
-    if (!keepHash) { try { history.replaceState(null, "", "#" + keys[idx]); } catch (e) {} }
+    if (!keepHash) { try { history.replaceState(history.state, "", "#" + keys[idx]); } catch (e) {} }
   }
-  function setPlaying(p) { playing = p && !reduce; playBtn.textContent = playing ? "Pause" : "Play"; last = 0; }
-  function next() { if (idx < clones.length - 1) show(idx + 1); else setPlaying(false); }
+  function setPlaying(p) { playing = p && !reduce; last = 0; }
+  function next() { if (idx < clones.length - 1) show(idx + 1); else finish(); }
   function prev() { show(idx - 1); }
+  function finish() {
+    setPlaying(false);
+    if (immersive) { ended = true; closeStory(); }
+  }
+
+  var fab = document.getElementById("fab"), fabLabel = document.getElementById("fabLabel");
+  function paintFab() { fabLabel.textContent = ended ? "Watch again" : "Play the story"; }
+
+  function openStory() {
+    if (immersive) return;
+    immersive = true;
+    if (ended || idx === clones.length - 1) show(0);
+    ended = false;
+    player.classList.add("immersive"); document.body.classList.add("story-open");
+    if (backPending) pushAfterBack = true; else pushEntry();
+    if (frame.requestFullscreen) {
+      try { var r = frame.requestFullscreen({ navigationUI: "hide" }); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+    }
+    fit();
+    try { frame.focus({ preventScroll: true }); } catch (e) {}
+    music.want(); setPlaying(true); paintFab();
+  }
+  function closeStory(fromHistory) {
+    if (!immersive) return;
+    immersive = false;
+    player.classList.remove("immersive"); document.body.classList.remove("story-open");
+    setPlaying(false); held = false; music.release(1.2);
+    if (document.fullscreenElement && document.exitFullscreen) { try { var r = document.exitFullscreen(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+    wentFull = false;
+    pushAfterBack = false;
+    if (pushed) { pushed = false; if (!fromHistory) { backPending = true; history.back(); } }
+    fit(); paintFab();
+    try { fab.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function pushEntry() { try { history.pushState({ story: 1 }, "", location.href); pushed = true; } catch (e) {} }
+  window.addEventListener("popstate", function () {
+    if (backPending) { backPending = false; if (pushAfterBack && immersive) { pushAfterBack = false; pushEntry(); } return; }
+    if (immersive) closeStory(true);
+  });
+  document.addEventListener("fullscreenchange", function () {
+    if (document.fullscreenElement) wentFull = true;
+    else if (wentFull && immersive) closeStory();
+  });
+
   function tick(t) {
     if (playing && !held && !document.hidden) {
       if (last) elapsed += t - last;
@@ -758,47 +880,69 @@ a { color: inherit; }
     requestAnimationFrame(tick);
   }
 
+  // gestures: tap left 30% back, right 70% forward, hold to pause,
+  // swipe sideways to change card, swipe down to close
   var downX = 0, downY = 0, downT = 0, pressing = false;
   frame.addEventListener("pointerdown", function (e) {
     if (e.target.closest("a, button")) return;
-    pressing = true; downX = e.clientX; downY = e.clientY; downT = Date.now(); held = true;
+    pressing = true; downX = e.clientX; downY = e.clientY; downT = Date.now(); held = immersive;
   });
   frame.addEventListener("pointerup", function (e) {
     if (!pressing) return;
     pressing = false; held = false;
     var dx = e.clientX - downX, dy = e.clientY - downY, long = Date.now() - downT > 350;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { music.want(); dx < 0 ? next() : prev(); setPlaying(true); return; }
+    if (!immersive) { if (Math.abs(dx) < 12 && Math.abs(dy) < 12) openStory(); return; }
+    if (dy > 90 && dy > Math.abs(dx)) { closeStory(); return; }
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); return; }
     if (long || Math.abs(dy) > 12) return;
-    var r = frame.getBoundingClientRect();
-    music.want();
-    if (e.clientX - r.left < r.width / 3) prev(); else next();
-    setPlaying(true);
+    var c = canvas.getBoundingClientRect();
+    if (e.clientX - c.left < c.width * .3) prev(); else next();
   });
   frame.addEventListener("pointercancel", function () { pressing = false; held = false; });
-  frame.addEventListener("pointerleave", function () { pressing = false; held = false; });
+  frame.addEventListener("contextmenu", function (e) { if (immersive) e.preventDefault(); });
   frame.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight") { music.want(); next(); e.preventDefault(); }
+    if (e.key === "ArrowRight") { if (!immersive) openStory(); else next(); e.preventDefault(); }
     else if (e.key === "ArrowLeft") { prev(); e.preventDefault(); }
-    else if (e.key === " ") { setPlaying(!playing); e.preventDefault(); }
+    else if (e.key === " " || e.key === "Enter") { if (!immersive) openStory(); else setPlaying(!playing); e.preventDefault(); }
   });
-  document.getElementById("next").addEventListener("click", function () { music.want(); next(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && immersive) closeStory(); });
+
+  document.getElementById("next").addEventListener("click", function () { next(); });
   document.getElementById("prev").addEventListener("click", function () { prev(); });
-  playBtn.addEventListener("click", function () {
-    if (!playing && idx === clones.length - 1) show(0);
-    setPlaying(!playing);
-    if (playing) music.want(); else music.release(2);
-  });
-  var soundBtn = document.getElementById("sound");
-  function paintSound() { var m = music.muted(); soundBtn.textContent = m ? "Sound off" : "Sound on"; soundBtn.setAttribute("aria-pressed", m ? "false" : "true"); }
-  soundBtn.addEventListener("click", function () { music.setMuted(!music.muted()); paintSound(); });
+  // Chrome swallows the first click after leaving fullscreen, so a tap (press and
+  // release without moving) also counts; click stays for the keyboard.
+  // openStory and closeStory ignore a second call.
+  function onTap(el, fn) {
+    var x = 0, y = 0;
+    el.addEventListener("pointerdown", function (e) { x = e.clientX; y = e.clientY; });
+    el.addEventListener("pointerup", function (e) { if (Math.abs(e.clientX - x) < 10 && Math.abs(e.clientY - y) < 10) fn(); });
+    el.addEventListener("click", fn);
+  }
+  onTap(playBtn, openStory);
+  onTap(fab, openStory);
+  onTap(document.getElementById("close"), function () { closeStory(); });
+
+  var soundBtn = document.getElementById("sound"), muteBtn = document.getElementById("mute");
+  function paintSound() {
+    var m = music.muted();
+    soundBtn.textContent = m ? "Sound off" : "Sound on"; soundBtn.setAttribute("aria-pressed", m ? "false" : "true");
+    muteBtn.setAttribute("aria-pressed", m ? "true" : "false"); muteBtn.setAttribute("aria-label", m ? "Unmute music" : "Mute music");
+  }
+  function toggleSound() { music.setMuted(!music.muted()); paintSound(); }
+  soundBtn.addEventListener("click", toggleSound);
+  muteBtn.addEventListener("click", toggleSound);
   paintSound();
-  if (reduce) playBtn.parentNode.hidden = true;
 
   function fromHash() { var i = keys.indexOf((location.hash || "").slice(1)); if (i >= 0) show(i, true); }
   window.addEventListener("hashchange", fromHash);
   show(0, true);
   fromHash();
-  window.__story = { show: show, slides: clones, keys: keys, music: music };
+  fit();
+  window.__story = {
+    show: show, slides: clones, keys: keys, music: music, open: openStory, close: closeStory,
+    fast: function () { fast = true; },
+    state: function () { return { idx: idx, immersive: immersive, playing: playing, held: held, ended: ended, fab: fabLabel.textContent }; }
+  };
   requestAnimationFrame(tick);
 })();
 </script>
