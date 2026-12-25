@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tsnip 2026 Recap</title>
+<meta name="description" content="Tsnip's 2026: 19,045 moments clipped by 1,053 people on 104 YouTube channels, set against the year India lived through, from cricket winter to GTA 6.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tsnip">
+<meta property="og:title" content="Tsnip 2026 Recap">
+<meta property="og:description" content="19,045 moments. One every 27 minutes, all year. Tap through Tsnip's 2026.">
+<meta property="og:url" content="https://tsnip.vercel.app/wrapped/2026">
+<meta property="og:image" content="https://tsnip.vercel.app/wrapped/2026/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tsnip 2026 Recap: 19,045 moments, one every 27 minutes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0D12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23C8F135' stroke-width='2.4' stroke-linecap='round' d='M2 16c3 0 3-8 6-8s3 10 6 10 3-12 6-12 2 4 2 4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Layout: a phone-sized story player (fixed 390x693 canvas scaled whole,
+   full screen when playing) over a grainy night page; below it every card as
+   a readable grid. Motif: contour lines drawn from Tsnip's own 2026 daily
+   curve. One accent per chapter on near-black, Cloud Dancer text. */
+:root {
+  --ink: #0E0D12;
+  --ink-2: #18161F;
+  --ink-3: #221F2B;
+  --paper: #F0EEE9;
+  --soft: #C9C4D3;
+  --lime: #C8F135;
+  --pink: #FF6FB5;
+  --blue: #8CAEFF;
+  --amber: #FFB84D;
+  --violet: #BFA5FF;
+  --aqua: #85CED1;
+  --acc: var(--lime);
+  --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --body: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+* { box-sizing: border-box; }
+html { background-color: var(--ink); }
+body { margin: 0; background-color: var(--ink); color: var(--paper); font: 400 16px/1.5 var(--body); }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: var(--grain); opacity: .07; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+.a-lime { --acc: var(--lime); }
+.a-pink { --acc: var(--pink); }
+.a-blue { --acc: var(--blue); }
+.a-amber { --acc: var(--amber); }
+.a-violet { --acc: var(--violet); }
+.a-aqua { --acc: var(--aqua); }
+
+.page {
+  position: relative; z-index: 1; max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 120px;
+  display: grid; gap: 44px;
+}
+.masthead { display: grid; gap: 8px; }
+.masthead .kick { margin: 0; font: 600 12.5px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--lime); }
+.masthead h1 { margin: 0; font: italic 900 clamp(46px, 9vw, 92px)/.88 var(--display); letter-spacing: -.01em; text-transform: uppercase; }
+.masthead h1 em { font: italic 400 1em/1 var(--serif); text-transform: none; color: var(--lime); letter-spacing: 0; }
+.masthead p.sub { margin: 4px 0 0; color: var(--soft); max-width: 60ch; }
+
+/* ---------- player ---------- */
+.player { display: grid; justify-items: center; gap: 18px; }
+.frame {
+  position: relative; width: min(100%, 430px, calc((100dvh - 150px) * 390 / 693)); min-width: 280px;
+  aspect-ratio: 390 / 693; background: var(--ink-2); overflow: hidden; border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(240, 238, 233, .08), 0 30px 90px rgba(0, 0, 0, .55);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent; cursor: pointer;
+}
+.canvas { position: absolute; left: 0; top: 0; width: 390px; height: 693px; transform-origin: 0 0; }
+.bars { position: absolute; z-index: 6; left: 12px; right: 12px; top: 10px; display: flex; gap: 4px; pointer-events: none; }
+.bars span { flex: 1; height: 3px; border-radius: 2px; background: rgba(240, 238, 233, .22); overflow: hidden; }
+.bars i { display: block; height: 100%; width: 0; background: var(--paper); }
+.slides .card { position: absolute; inset: 0; visibility: hidden; overflow-y: auto; padding-top: 38px; border-radius: 0; }
+.slides .card.on { visibility: visible; }
+.poster-play {
+  position: absolute; z-index: 6; left: 78%; top: 62%; transform: translate(-50%, -50%);
+  width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; pointer-events: none;
+  background: var(--lime); box-shadow: 0 0 0 10px rgba(200, 241, 53, .18);
+}
+.poster-play svg { width: 30px; height: 30px; margin-left: 5px; }
+.topbar { position: absolute; z-index: 7; top: 22px; right: 6px; display: none; gap: 2px; }
+.icon {
+  width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(14, 13, 18, .62); color: var(--paper); cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.icon svg { width: 22px; height: 22px; }
+.icon .on-muted { display: none; }
+.icon[aria-pressed="true"] .on-muted { display: block; }
+.icon[aria-pressed="true"] .on-sound { display: none; }
+body.story-open { overflow: hidden; }
+.player.immersive .frame {
+  position: fixed; inset: 0; z-index: 100; width: 100vw; height: 100vh; height: 100dvh; min-width: 0;
+  aspect-ratio: auto; border-radius: 0; cursor: default; touch-action: none; overscroll-behavior: contain;
+  background-color: var(--ink);
+}
+.player.immersive .bars { top: calc(10px + env(safe-area-inset-top, 0px)); }
+.player.immersive .topbar { display: flex; top: calc(20px + env(safe-area-inset-top, 0px)); }
+/* each card is a scroll container, so the frame's touch-action doesn't reach
+   inside it: without this the browser takes vertical swipes as a scroll */
+.player.immersive .slides .card { padding-top: var(--padtop, 76px); touch-action: none; }
+.player.immersive .poster-play { display: none; }
+.player:not(.immersive) .slides .tapcue { visibility: hidden; }
+.player.immersive .controls { visibility: hidden; }
+/* a phone held sideways leaves too little height to read a 9:16 card: ask to turn it, like Stories apps */
+.rotate-hint { display: none; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .player.immersive .rotate-hint {
+    display: grid; place-items: center; align-content: center; gap: 14px; position: absolute; inset: 0; z-index: 8;
+    background-color: var(--ink); text-align: center; padding: 24px;
+  }
+}
+.rotate-hint svg { width: 46px; height: 46px; color: var(--lime); }
+.rotate-hint p { margin: 0; font: 600 18px/1.35 var(--body); color: var(--paper); }
+.rotate-hint p + p { font: 400 15px/1.4 var(--body); color: var(--soft); }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; align-items: center; }
+.btn button {
+  font: 600 14px/1 var(--body); letter-spacing: .02em; color: var(--ink); background: var(--paper);
+  border: 0; border-radius: 999px; padding: 0 20px; min-height: 48px; min-width: 48px; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.btn button:hover { background: var(--lime); }
+.count { font: 600 14px/1 var(--mono); color: var(--soft); min-width: 5ch; text-align: center; font-variant-numeric: tabular-nums; }
+.fab { position: fixed; z-index: 50; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); }
+.fab button {
+  display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 30px; border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  font: italic 900 24px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; color: var(--ink); background: var(--lime);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45), 0 0 0 6px rgba(200, 241, 53, .16);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.fab button:hover { background: var(--paper); }
+.fab svg { width: 18px; height: 18px; }
+body.story-open .fab { display: none; }
+
+/* ---------- cards ---------- */
+.card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 14px;
+  padding: 30px 26px 30px; background-color: var(--ink-2); color: var(--paper); border-radius: 20px;
+  font: 400 16px/1.45 var(--body); overflow: hidden;
+}
+.card::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: var(--grain); opacity: .09; }
+.card > * { margin: 0; position: relative; z-index: 1; min-width: 0; }
+.card :where(p, h2, ul, ol) { margin: 0; }
+.card > .push { margin-top: auto; }
+.card > .contour { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 58%; z-index: 0; color: var(--acc); pointer-events: none; }
+.eyebrow { font: 600 12.5px/1.25 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
+.serif { font: 400 38px/1.05 var(--serif); letter-spacing: -.005em; color: var(--paper); text-wrap: balance; }
+.serif em { font-style: italic; color: var(--acc); }
+.big { font: italic 900 108px/.86 var(--display); letter-spacing: -.02em; color: var(--acc); font-variant-numeric: tabular-nums; }
+.big.md { font-size: 84px; }
+.lede { font: 500 18px/1.35 var(--body); color: var(--paper); text-wrap: balance; }
+.note { font: 400 13.5px/1.45 var(--body); color: var(--soft); }
+.ctx { font: 400 14.5px/1.45 var(--body); color: var(--paper); padding-left: 12px; border-left: 2px solid var(--acc); }
+.ctx b { color: var(--acc); font-weight: 600; }
+.sticker {
+  align-self: flex-start; transform: rotate(-3deg); font: italic 800 19px/1 var(--display); text-transform: uppercase; letter-spacing: .03em;
+  color: var(--ink); background: var(--acc); padding: 7px 12px 6px; border-radius: 6px; box-shadow: 3px 3px 0 rgba(0, 0, 0, .35);
+}
+.stats { list-style: none; padding: 0; display: grid; gap: 9px; }
+.stat { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.stat b { font: italic 800 30px/1 var(--display); color: var(--acc); font-variant-numeric: tabular-nums; }
+.stat span { font: 400 15px/1.4 var(--body); color: var(--paper); }
+.msgs { list-style: none; padding: 0; display: grid; gap: 8px; }
+.msg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; background-color: var(--ink-3); border-radius: 14px 14px 14px 4px; padding: 9px 12px 10px; }
+.msg .from { font: 600 12.5px/1.25 var(--body); color: var(--acc); }
+.msg time { font: 500 12.5px/1.25 var(--mono); color: var(--soft); white-space: nowrap; justify-self: end; }
+.msg .say { grid-column: 1 / -1; font: 600 17px/1.3 var(--body); color: var(--paper); }
+.msg .sub { grid-column: 1 / -1; font: 400 13.5px/1.4 var(--body); color: var(--soft); }
+.link { font: 600 15px/1.3 var(--body); color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
+
+/* cover */
+.cover .farsi { font: italic 400 40px/1.08 var(--serif); color: var(--paper); text-wrap: balance; }
+.cover .year { font: italic 900 168px/.8 var(--display); letter-spacing: -.03em; color: var(--acc); }
+.cover .brand { font: 600 13px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--paper); }
+.tapcue { font: italic 800 20px/1 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--acc); }
+
+/* charts */
+.chart { width: 100%; height: auto; display: block; }
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 138px minmax(0, 1fr) 52px; gap: 10px; align-items: center; font: 500 14.5px/1.2 var(--body); color: var(--paper); }
+.row .bar { height: 10px; border-radius: 5px; background-color: var(--ink-3); overflow: hidden; }
+.row .bar i { display: block; height: 100%; border-radius: 5px; background: var(--acc); }
+.row b { font: italic 800 19px/1 var(--display); color: var(--acc); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* quiz: guess, then reveal (the grid shows answers already) */
+.choices { display: grid; gap: 8px; }
+.choice {
+  min-height: 52px; padding: 0 16px; border-radius: 14px; border: 1.5px solid rgba(240, 238, 233, .28); background: transparent;
+  color: var(--paper); font: 600 17px/1.2 var(--body); text-align: left; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.choice:hover { border-color: var(--acc); }
+.quiz.revealed .choice { cursor: default; }
+.quiz.revealed .choice[data-answer] { background: var(--acc); border-color: var(--acc); color: var(--ink); }
+.quiz.revealed .choice.picked:not([data-answer]) { text-decoration: line-through; color: var(--soft); }
+.quiz:not(.revealed) .answer { visibility: hidden; }
+.answer { display: grid; gap: 12px; }
+
+/* creator trading cards */
+.tcards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tcard { background-color: var(--ink-3); border-radius: 14px; padding: 12px; display: grid; gap: 5px; align-content: start; border-top: 3px solid var(--acc); }
+.tcard .role { font: 600 12.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--acc); }
+.tcard .name { font: italic 800 23px/1 var(--display); text-transform: uppercase; color: var(--paper); }
+.tcard .num { font: italic 900 30px/1 var(--display); color: var(--acc); }
+.tcard .det { font: 400 13px/1.35 var(--body); color: var(--soft); }
+
+/* incident log */
+.log { list-style: none; padding: 0; display: grid; gap: 10px; }
+.log li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 12px; align-items: baseline; font: 400 14.5px/1.4 var(--body); color: var(--paper); }
+.log time { font: 600 12.5px/1.3 var(--mono); color: var(--acc); }
+.log b { font-weight: 600; }
+
+/* playbook */
+.tips { list-style: none; padding: 0; display: grid; gap: 11px; counter-reset: tip; }
+.tips li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: baseline; font: 400 14.5px/1.4 var(--body); color: var(--paper); counter-increment: tip; }
+.tips li::before { content: counter(tip); font: italic 900 26px/1 var(--display); color: var(--acc); }
+.tips b { font-weight: 600; color: var(--paper); }
+
+/* ---------- grid of every card ---------- */
+.all h2 { font: italic 900 clamp(32px, 4vw, 44px)/1 var(--display); text-transform: uppercase; margin: 0 0 8px; }
+.all > p { margin: 0 0 20px; color: var(--soft); max-width: 62ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; align-items: start; }
+.grid .card { scroll-margin-top: 20px; }
+.grid .card:target { box-shadow: inset 0 0 0 2px var(--acc); }
+.receipts { position: relative; z-index: 1; color: var(--soft); font-size: 14px; display: grid; gap: 10px; }
+.receipts h2 { font: italic 900 30px/1 var(--display); text-transform: uppercase; margin: 0; color: var(--paper); }
+.receipts ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.receipts p { margin: 0; max-width: 80ch; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .slides .card.on > :not(.contour) { animation: rise .55s cubic-bezier(.2, .7, .2, 1) both; }
+  .slides .card.on > :nth-child(3) { animation-delay: .06s; }
+  .slides .card.on > :nth-child(n+4) { animation-delay: .12s; }
+  .slides .card.on > .contour path { stroke-dasharray: 1; animation: draw 2.4s ease-out both; }
+  .quiz.revealed .answer { animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <p class="kick">Tsnip · 2026 Recap</p>
+    <h1>Twenty <em>twenty-six</em></h1>
+    <p class="sub">The year in moments that YouTube live chats saved with !ts, set against the year India lived through. Play the story, or read every card below.</p>
+  </header>
+
+  <section class="player" aria-label="Story player">
+    <div class="frame" id="frame" tabindex="0" aria-roledescription="story" aria-label="Tsnip 2026 Recap story. Opens full screen. Tap the right side or press the right arrow for the next card, the left side to go back, swipe down or press Escape to close.">
+      <div class="canvas" id="canvas"><div class="slides" id="slides"></div></div>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <div class="topbar" id="topbar">
+        <button type="button" class="icon" id="mute" aria-label="Mute music" aria-pressed="false">
+          <svg class="on-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <svg class="on-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+        </button>
+        <button type="button" class="icon" id="close" aria-label="Close story">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="rotate-hint" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><p>Turn your phone upright</p><p>The story is made for a tall screen. It waits for you.</p></div>
+      <div class="poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0E0D12" d="M6 4l15 8-15 8z"/></svg></div>
+    </div>
+    <div class="controls">
+      <span class="btn"><button type="button" id="prev">‹ Back</button></span>
+      <span class="count" id="count">1 / 17</span>
+      <span class="btn"><button type="button" id="play">▶ Play</button></span>
+      <span class="btn"><button type="button" id="next">Next ›</button></span>
+      <span class="btn"><button type="button" id="sound" aria-pressed="true">Sound on</button></span>
+    </div>
+  </section>
+  <div class="fab"><button type="button" id="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4l15 8-15 8z"/></svg><span id="fabLabel">Play the story</span></button></div>
+
+  <section class="all" aria-labelledby="all-h">
+    <h2 id="all-h">Every card</h2>
+    <p>The same story, all at once. Each card has its own link: add #first, #gta or #playbook to the page address.</p>
+    <div class="grid" id="all">
+
+      <article class="card cover a-lime" id="start" data-dur="7">
+        <svg class="contour" aria-hidden="true"></svg>
+        <p class="brand">Tsnip · 2026 Recap</p>
+        <p class="farsi">“Haath kangan ko aarsi kya, padhe likhe ko Farsi kya.”</p>
+        <p class="year push">2026</p>
+        <p class="tapcue">Tap to start ›</p>
+      </article>
+
+      <article class="card a-lime" id="first" data-dur="9">
+        <p class="eyebrow">1 January · 00:08:37</p>
+        <h2 class="serif">The year’s first moment came <em>eight minutes in.</em></h2>
+        <ul class="msgs">
+          <li class="msg"><span class="from">Divyo</span><time>00:08</time><span class="say">copied maggu again</span><span class="sub">on a stream called “One Last Stream (No Jokes)”</span></li>
+          <li class="msg"><span class="from">Asuka Bae</span><time>00:16</time><span class="say">omg</span><span class="sub">“Last stream of the year!” Clearly not.</span></li>
+        </ul>
+        <p class="note push">Times in IST. Viewers’ names are left out all year; channels are named.</p>
+      </article>
+
+      <article class="card a-amber" id="numbers" data-dur="11">
+        <svg class="contour" aria-hidden="true"></svg>
+        <p class="eyebrow">2026 in moments</p>
+        <p class="big">19,045</p>
+        <p class="lede">moments saved by viewers typing !ts in YouTube live chat.</p>
+        <p class="sticker">One every 27 minutes, all year</p>
+        <ul class="stats">
+          <li class="stat"><b>1,053</b><span>different people clipping</span></li>
+          <li class="stat"><b>104</b><span>channels, 73 of them new this year</span></li>
+          <li class="stat"><b>3,318</b><span>streams got their timestamps comment</span></li>
+          <li class="stat"><b>23.4M</b><span>views on those streams, 14,520 hours of live</span></li>
+        </ul>
+      </article>
+
+      <article class="card a-pink" id="curve" data-dur="12">
+        <p class="eyebrow">The year at a glance</p>
+        <h2 class="serif">Every month had <em>its own game.</em></h2>
+        <svg class="chart" id="yearChart" viewBox="0 0 338 230" role="img" aria-label="Moments per month in 2026: January 2,049, February 1,999, March 1,550, April 855, May 1,472, June 1,553, July 1,817, August 1,754, September 1,649, October 1,885, November 1,253, December 1,209."></svg>
+        <p class="note push">Moments saved per month, 1 Jan – 25 Dec 2026. The labels show what that month’s streams were mostly playing.</p>
+      </article>
+
+      <article class="card a-lime" id="cricket" data-dur="11" data-range="0,89">
+        <svg class="contour" aria-hidden="true"></svg>
+        <p class="eyebrow">Jan – Mar · Cricket winter</p>
+        <h2 class="serif">January was cricket, <em>even in the games.</em></h2>
+        <p class="big md">213</p>
+        <p class="lede">moments on Cricket 26 streams in January alone, two-thirds of the year’s 319.</p>
+        <p class="ctx">The <b>WPL</b> started 9 Jan. On 8 Mar India beat New Zealand by 96 runs to keep the <b>T20 World Cup</b>, India’s top trending match search of 2026.</p>
+      </article>
+
+      <article class="card a-blue" id="april" data-dur="11" data-range="90,119">
+        <svg class="contour" aria-hidden="true"></svg>
+        <p class="eyebrow">April · The quiet month</p>
+        <p class="big">855</p>
+        <p class="lede">moments, the year’s lowest. Streams didn’t stop: there were 248 of them.</p>
+        <ul class="stats">
+          <li class="stat"><b>3.4</b><span>moments per stream in April</span></li>
+          <li class="stat"><b>7.0</b><span>moments per stream in January</span></li>
+        </ul>
+        <p class="ctx">Audiences were somewhere else: <b>IPL 2026</b> ran 28 Mar – 31 May and drew 228.4M viewers, and CBSE board exams ran into April.</p>
+      </article>
+
+      <article class="card a-pink" id="summer" data-dur="12" data-range="151,242">
+        <svg class="contour" aria-hidden="true"></svg>
+        <p class="eyebrow">Jun – Aug · Summer of silly</p>
+        <h2 class="serif">Then everyone started playing <em>dumb games together.</em></h2>
+        <p class="big md">1,378</p>
+        <p class="lede">moments on party and rage games: Meccha Chameleon, Bombanana, rage-bait runs.</p>
+        <p class="sticker">ragebait</p>
+        <p class="ctx">“Ragebait” made <b>Google’s list of India’s trending slang</b> in 2026. Nyla Live’s “The Ultimate Funniest Rage Game” got 61 moments in one stream.</p>
+      </article>
+
+      <article class="card a-amber" id="bgmi" data-dur="12" data-range="212,303">
+        <svg class="contour" aria-hidden="true"></svg>
+        <p class="eyebrow">Aug – Oct · BGMI season</p>
+        <h2 class="serif">Autumn belonged to <em>BGMI.</em></h2>
+        <p class="big md">1,147</p>
+        <p class="lede">BGMI moments in September and October, its biggest stretch of the year.</p>
+        <ul class="stats">
+          <li class="stat"><b>14</b><span>new channels joined in August, the most of any month</span></li>
+          <li class="stat"><b>456</b><span>streams in September, the busiest month for streams</span></li>
+        </ul>
+        <p class="ctx"><b>BGMI 4.6</b> landed 16 Sep; <b>BGMS Season 5</b> streamed on Kick from 10 Aug. Bigg Boss 20 ran on JioHotstar from 6 Sep.</p>
+      </article>
+
+      <article class="card a-blue" id="rough" data-dur="13">
+        <p class="eyebrow">The hard part</p>
+        <h2 class="serif">2026 was rough on the tools <em>creators rely on.</em></h2>
+        <ul class="log">
+          <li><time>20 Jan</time><span><b>GitHub</b> delayed scheduled jobs. Tsnip’s checker ran on GitHub’s schedule.</span></li>
+          <li><time>17 Feb</time><span><b>YouTube</b> went down worldwide, 350,000+ outage reports; comments vanished for days around it.</span></li>
+          <li><time>17 Aug</time><span><b>GitHub’s</b> worst outage of the year, about 7.5 hours.</span></li>
+          <li><time>Oct</time><span>Tsnip’s checker was running <b>about 6 times a day instead of 48</b>. Comments arrived hours late, some on the wrong video, and YouTube held many as spam.</span></li>
+        </ul>
+        <p class="note push">Outages from GitHub’s status reports and news coverage; Tsnip’s numbers from its own logs.</p>
+      </article>
+
+      <article class="card a-lime" id="fixed" data-dur="12">
+        <svg class="contour" aria-hidden="true"></svg>
+        <p class="eyebrow">So we rebuilt it</p>
+        <p class="big md">4,391</p>
+        <p class="lede">checks since 25 October, when the schedule moved off GitHub to Supabase. Every 22 minutes, on time.</p>
+        <p class="sticker">None missed</p>
+        <ul class="stats">
+          <li class="stat"><b>~10 min</b><span>from a stream ending to its comment, down from 3–5 hours</span></li>
+          <li class="stat"><b>1</b><span>video per comment: each stream’s moments go on its own video</span></li>
+        </ul>
+        <p class="ctx">Comments held as spam? Creators who add <b>@tsnip-bot</b> as an approved user get every one.</p>
+      </article>
+
+      <article class="card a-pink" id="gta" data-dur="12" data-range="304,333">
+        <svg class="contour" aria-hidden="true"></svg>
+        <p class="eyebrow">Nov · GTA 6</p>
+        <h2 class="serif">Then GTA 6 <em>broke the record.</em></h2>
+        <p class="big">232</p>
+        <p class="lede">moments on 19 November, Tsnip’s busiest day ever: 4.4× an average day.</p>
+        <ul class="log">
+          <li><time>18 Jun</time><span>Streams react to the cover art and pre-order date.</span></li>
+          <li><time>28 Aug</time><span>A day after the Extended Look premiered on Netflix, chats are clipping reactions.</span></li>
+          <li><time>19 Nov</time><span>Launch. GTA VI was 2026’s #1 trending game worldwide on Google.</span></li>
+        </ul>
+        <a class="link push" href="/wrapped/gta6-week-one">Watch the GTA 6 week one story ›</a>
+      </article>
+
+      <article class="card quiz revealed a-lime" id="game" data-dur="12">
+        <p class="eyebrow">Your guess</p>
+        <h2 class="serif">Which game did chats clip <em>the most</em> in 2026?</h2>
+        <div class="choices">
+          <button type="button" class="choice">GTA V and roleplay</button>
+          <button type="button" class="choice" data-answer>Valorant</button>
+          <button type="button" class="choice">BGMI</button>
+        </div>
+        <div class="answer">
+          <p class="lede">Valorant, by just 32 moments.</p>
+          <div class="rows" id="catBars" role="img" aria-label="Moments by game: Valorant 3,793, GTA V and roleplay 3,761, BGMI 2,337, party and rage games 1,378, Free Fire 1,165, GTA 6 903."></div>
+        </div>
+      </article>
+
+      <article class="card quiz revealed a-violet" id="hour" data-dur="12">
+        <p class="eyebrow">Your guess</p>
+        <h2 class="serif">When do chats clip <em>the most?</em></h2>
+        <div class="choices">
+          <button type="button" class="choice">6 PM</button>
+          <button type="button" class="choice" data-answer>10 PM</button>
+          <button type="button" class="choice">2 AM</button>
+        </div>
+        <div class="answer">
+          <svg class="chart" id="hourChart" viewBox="0 0 338 120" role="img" aria-label="Moments by hour of day, IST, peaking at 10 PM with 2,984."></svg>
+          <p class="lede">10 PM: 2,984 moments in that hour. Six in ten land between 8 PM and 1 AM, and Thursday is the busiest day.</p>
+        </div>
+      </article>
+
+      <article class="card a-amber" id="words" data-dur="11">
+        <svg class="contour" aria-hidden="true"></svg>
+        <p class="eyebrow">What chat said</p>
+        <h2 class="serif">Chat’s word of the year: <em>clutch.</em></h2>
+        <p class="big md">1,241</p>
+        <p class="lede">moments named a clutch, a 1vX, an ace or a multi-kill.</p>
+        <ul class="msgs">
+          <li class="msg"><span class="from">Most-used names</span><span class="say">1v3 · clutch · check · 1v4 · 1v2 · trim · camper · jumpscare</span></li>
+        </ul>
+        <p class="note push">89% of all 2026 moments had a name, not just a bare !ts.</p>
+      </article>
+
+      <article class="card a-pink" id="creators" data-dur="13">
+        <p class="eyebrow">Creators of 2026</p>
+        <h2 class="serif">Four channels, <em>four kinds of chat.</em></h2>
+        <div class="tcards">
+          <div class="tcard"><span class="role">Most moments</span><span class="name">Nyla Live</span><span class="num">3,906</span><span class="det">Peaks at 10 PM. Chat’s word: “kill”.</span></div>
+          <div class="tcard"><span class="role">Most loyal chat</span><span class="name">lavenizz</span><span class="num">3,475</span><span class="det">GTA RP to a 30-day CS2 grind. Word: “jumpscare”.</span></div>
+          <div class="tcard"><span class="role">Crowd favourite</span><span class="name">Jimmy Gaming</span><span class="num">129</span><span class="det">different people clipped his streams, the most of anyone.</span></div>
+          <div class="tcard"><span class="role">Night owl</span><span class="name">G0d S0laris</span><span class="num">115</span><span class="det">moments in one stream, the year’s biggest. Peaks at 2 AM.</span></div>
+        </div>
+      </article>
+
+      <article class="card a-aqua" id="playbook" data-dur="14">
+        <svg class="contour" aria-hidden="true"></svg>
+        <p class="eyebrow">For creators, into 2027</p>
+        <h2 class="serif">What 19,045 moments say <em>about next year.</em></h2>
+        <ul class="tips">
+          <li><span><b>Be live by 9 PM.</b> Six in ten moments land between 8 PM and 1 AM IST.</span></li>
+          <li><span><b>Plan around the big days.</b> GTA 6’s launch was 4.4× a normal day; IPL months are quiet.</span></li>
+          <li><span><b>Clutches get clipped.</b> 1,241 moments named one. Play for the 1v3.</span></li>
+          <li><span><b>Stream for the world.</b> YouTube says 40%+ of live watch time comes from outside the creator’s country, and live auto-dubbing pilots in early 2027.</span></li>
+          <li><span><b>Approve @tsnip-bot</b> so every timestamps comment shows up.</span></li>
+        </ul>
+        <p class="sticker push">Pantone’s colour of 2027: Aqua Splash</p>
+      </article>
+
+      <article class="card a-aqua" id="end" data-dur="9">
+        <svg class="contour" aria-hidden="true"></svg>
+        <p class="eyebrow">That was 2026</p>
+        <h2 class="serif">Made by a human, for the people <em>who made the moments.</em></h2>
+        <p class="lede">Tsnip is free, open source and needs no YouTube login.</p>
+        <a class="link push" href="https://github.com/jaypatel208/tsnip">github.com/jaypatel208/tsnip</a>
+        <p class="note">See you in 2027.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <footer class="receipts" id="receipts">
+    <h2>Receipts</h2>
+    <p>How the numbers were counted: Tsnip’s own database, every !ts saved between 1 Jan and 25 Dec 2026 (IST). Games come from stream titles. Views and hours are YouTube’s current counts for the 3,179 commented streams still online. Outside events are context, not something Tsnip measured. Viewers’ names are left out.</p>
+    <ul>
+      <li><a href="https://khelnow.com/cricket/wpl-2026-schedule-announced-202511">WPL 2026 schedule</a> · <a href="https://www.aljazeera.com/sports/2026/3/8/t20-world-cup-final-india-defeat-new-zealand-by-96-runs-for-third-title">T20 World Cup final</a> · <a href="https://www.republicworld.com/tech/google-year-in-search-2026-gold-prices-ipl-gemini-and-claude-among-india-s-top-trending-searches-2026-12-09-142899">Google Year in Search 2026, India</a></li>
+      <li><a href="https://www.outlookindia.com/sports/cricket/indian-premier-league-2026-start-date-announcement">IPL 2026 dates</a> · <a href="https://www.iplt20.com/news/4377/tata-ipl-2026-final-rcb-v-gt-match-report">IPL final</a> · <a href="https://www.indiantelevision.com/iworld/cricket-comedy-and-ranveer-singh-what-india-actually-streamed-in-the-first-half-of-2026/">Ormax viewership</a> · <a href="https://oneindia.com/india/cbse-board-exam-2026-datesheet-out-class-10-12-exams-begin-february-17-7903069.html">CBSE exam dates</a></li>
+      <li><a href="https://www.deccanherald.com/technology/google-year-in-search-2026-gold-rate-ipl-claude-ai-trends-in-india-4248017">India’s trending slang 2026</a></li>
+      <li><a href="https://www.fonearena.com/blog/492157/bgmi-4-6-update-arrives-september-16-with-midnight-hunters-supernatural-theme-mode.html">BGMI 4.6</a> · <a href="https://indiantelevision.com/iworld/kick-bags-exclusive-streaming-rights-for-bgms-season-5/">BGMS Season 5 on Kick</a> · <a href="https://www.deccanchronicle.com/amp/entertainment/ott/bigg-boss-hindi-season-20-to-premiere-on-september-6-1976472">Bigg Boss 20 premiere</a></li>
+      <li><a href="https://www.githubstatus.com/incidents/fw294tth5m8y">GitHub, 20 Jan</a> · <a href="https://9to5mac.com/2026/02/17/psa-its-not-just-you-youtube-is-down/">YouTube outage, 17 Feb</a> · <a href="https://9to5google.com/2026/02/16/youtube-ad-blocker-comments-descriptions/">YouTube comments vanishing</a> · <a href="https://www.infoworld.com/article/4210864/github-restores-services-after-nearly-8-hour-outage-disrupts-actions-apis-prs-and-copilot.html">GitHub, 17 Aug</a></li>
+      <li><a href="https://www.esquireindia.co.in/tech-and-auto/gaming/gta-6-pre-orders-436-rise-netflix-extended-look-playstation-351-mn-copies-revenue-446-mn-jason-lucia-sensor-tower">GTA 6 pre-orders</a> · <a href="https://www.videogameschronicle.com/news/netflix-says-gta-6-an-extended-look-got-31-1-million-views-and-topped-its-charts-in-nearly-every-country/">Extended Look on Netflix</a> · <a href="https://trends.withgoogle.com/year-in-search/2026/">GTA VI, #1 trending game</a></li>
+      <li><a href="https://www.tubefilter.com/2026/09/23/made-on-youtube-2026-ai-personalization-creator-tools/">Made on YouTube 2026</a> · <a href="https://www.kuow.org/npr-news/2026-12-01/pantone-waves-in-aqua-splash-as-color-of-the-year-2027">Pantone colour of 2027</a></li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, text) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  var sideways = window.matchMedia ? window.matchMedia("(orientation: landscape) and (max-height: 520px)") : { matches: false };
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  // Tsnip's moments per day, 1 Jan – 25 Dec 2026 (IST)
+  var DAILY = [95,109,83,48,82,109,66,99,56,69,49,102,65,47,79,62,55,36,48,52,46,73,37,40,46,41,61,89,52,88,65,74,56,97,51,61,38,33,62,63,83,98,68,53,84,56,52,87,86,87,177,71,76,92,72,50,82,29,61,56,45,51,40,50,68,56,58,76,63,53,73,55,42,33,85,42,39,51,42,43,49,54,43,54,54,28,40,23,47,37,35,23,25,30,21,20,46,54,22,30,36,20,25,22,9,13,22,49,40,46,36,27,44,29,12,15,24,22,12,46,27,21,34,53,67,59,55,26,34,56,38,65,37,58,31,16,50,64,56,55,89,66,49,43,69,58,58,50,21,33,34,24,26,86,52,36,41,31,43,58,51,58,62,51,56,51,33,66,62,38,55,49,35,83,36,44,63,47,72,71,73,24,50,31,15,23,26,42,64,76,58,81,72,20,85,58,61,69,77,82,83,86,74,59,100,73,44,51,22,78,84,49,44,23,69,35,51,52,52,51,56,95,41,39,40,97,80,27,55,66,52,78,71,74,81,40,62,43,62,51,80,57,30,25,37,76,65,41,44,35,53,68,49,109,68,46,75,62,100,49,31,37,28,66,28,58,77,76,33,58,55,53,47,54,84,60,85,72,62,84,72,63,132,160,53,119,45,48,49,70,71,78,71,41,52,18,49,43,30,32,27,13,19,29,6,11,12,18,55,13,16,41,26,32,18,10,36,35,27,26,13,98,232,86,59,54,40,51,58,35,44,37,47,17,88,61,57,61,101,30,79,51,87,34,24,60,46,49,38,21,28,51,10,44,24,55,53,53,4];
+
+  // ---- contour motif: the year's own curve, drawn as topographic lines ----
+  function smooth(v, k) { return v.map(function (_, i) { var s = 0, n = 0; for (var j = i - k; j <= i + k; j++) if (j >= 0 && j < v.length) { s += v[j]; n++; } return s / n; }); }
+  var S7 = smooth(DAILY, 4), MAX = Math.max.apply(null, S7);
+  function contour(svg) {
+    var W = 390, H = 260, range = (svg.closest(".card").getAttribute("data-range") || "").split(",").map(Number);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("preserveAspectRatio", "none");
+    for (var layer = 0; layer < 5; layer++) {
+      var off = layer * 26, amp = 1 - layer * .12, d = "";
+      S7.forEach(function (v, i) { var x = i / (S7.length - 1) * W, y = H - 16 - off - v / MAX * (H * .55) * amp; d += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); });
+      svg.appendChild(el("path", { d: d, pathLength: 1, fill: "none", stroke: "currentColor", "stroke-width": layer ? 1 : 1.6, "stroke-opacity": layer ? .16 - layer * .02 : .32 }));
+    }
+    if (range.length === 2 && !isNaN(range[0])) {
+      var d2 = "";
+      for (var i = range[0]; i <= Math.min(range[1], S7.length - 1); i++) {
+        var x = i / (S7.length - 1) * W, y = H - 16 - S7[i] / MAX * (H * .55);
+        d2 += (i === range[0] ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1);
+      }
+      svg.appendChild(el("path", { d: d2, pathLength: 1, fill: "none", stroke: "currentColor", "stroke-width": 3.2, "stroke-linecap": "round" }));
+    }
+  }
+
+  // ---- the year, month by month ----
+  var MONTHS = [["Jan", 2049, "cricket"], ["Feb", 1999, ""], ["Mar", 1550, ""], ["Apr", 855, "IPL"], ["May", 1472, ""], ["Jun", 1553, "Valorant"],
+                ["Jul", 1817, "party"], ["Aug", 1754, ""], ["Sep", 1649, ""], ["Oct", 1885, "BGMI"], ["Nov", 1253, "GTA 6"], ["Dec", 1209, "CS2"]];
+  function yearChart(svg) {
+    var W = 338, top = 22, base = 186, slot = W / 12, w = slot * .62, max = 2200, acc = css("--pink"), paper = css("--paper");
+    MONTHS.forEach(function (m, i) {
+      var h = m[1] / max * (base - top), x = i * slot + (slot - w) / 2;
+      svg.appendChild(el("rect", { x: x, y: base - h, width: w, height: h, rx: 4, fill: acc, "fill-opacity": m[0] === "Apr" ? .45 : 1 }));
+      svg.appendChild(el("text", { x: x + w / 2, y: base + 16, fill: paper, "font-family": "Geist Mono, monospace", "font-size": 10.5, "text-anchor": "middle" }, m[0].charAt(0)));
+      if (m[2]) svg.appendChild(el("text", { x: i === 0 ? x : x + w / 2, y: base - h - 6, fill: paper, "font-family": "Geist, sans-serif", "font-size": 10.5, "font-weight": 600, "text-anchor": i === 0 ? "start" : "middle" }, m[2]));
+    });
+    svg.appendChild(el("text", { x: 0, y: base + 38, fill: paper, "font-family": "Geist, sans-serif", "font-size": 11 }, "Lowest: April, 855 · Highest: January, 2,049"));
+  }
+
+  // ---- games ----
+  var CATS = [["Valorant", 3793], ["GTA V and roleplay", 3761], ["BGMI", 2337], ["Party and rage games", 1378], ["Free Fire", 1165], ["GTA 6", 903]];
+  function catBars(box) {
+    CATS.forEach(function (c) {
+      var row = document.createElement("div"); row.className = "row";
+      var a = document.createElement("span"); a.textContent = c[0];
+      var bar = document.createElement("span"); bar.className = "bar";
+      var f = document.createElement("i"); f.style.width = (c[1] / 3793 * 100) + "%"; bar.appendChild(f);
+      var n = document.createElement("b"); n.textContent = c[1].toLocaleString("en-IN");
+      row.appendChild(a); row.appendChild(bar); row.appendChild(n); box.appendChild(row);
+    });
+  }
+
+  // ---- hours ----
+  var HOURS = [1846,1096,736,432,251,161,109,110,94,93,137,162,252,344,419,423,531,490,712,969,1710,2476,2984,2508];
+  function hourChart(svg) {
+    var W = 338, top = 8, base = 92, slot = W / 24, w = slot * .66, acc = css("--violet"), paper = css("--paper");
+    HOURS.forEach(function (v, i) {
+      var h = v / 2984 * (base - top);
+      svg.appendChild(el("rect", { x: i * slot + (slot - w) / 2, y: base - h, width: w, height: h, rx: 2, fill: acc, "fill-opacity": i === 22 ? 1 : .42 }));
+    });
+    [[0, "12 AM"], [6, "6 AM"], [12, "12 PM"], [18, "6 PM"], [22, "10 PM"]].forEach(function (l) {
+      var x = l[0] * slot + slot / 2;
+      svg.appendChild(el("text", { x: Math.min(Math.max(x, 16), W - 16), y: base + 18, fill: paper, "font-family": "Geist Mono, monospace", "font-size": 10.5, "text-anchor": "middle" }, l[1]));
+    });
+  }
+
+  function fill(root) {
+    root.querySelectorAll("svg.contour").forEach(contour);
+    var y = root.querySelector("[data-chart=year]"); if (y) yearChart(y);
+    var c = root.querySelector("[data-chart=cats]"); if (c) catBars(c);
+    var h = root.querySelector("[data-chart=hours]"); if (h) hourChart(h);
+  }
+
+  // ---- quiz: tap a choice to reveal ----
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".choice"); if (!b) return;
+    var card = b.closest(".quiz"); if (!card || card.classList.contains("revealed")) return;
+    b.classList.add("picked"); card.classList.add("revealed");
+  });
+
+  // ---- music: an original, slow lo-fi loop made with Web Audio (no files, no licence) ----
+  function Music() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx, master, echo, noise, timer = null, nextTime = 0, step = 0;
+    var wanted = false, on = false, muted = false, count = 0;
+    try { muted = localStorage.getItem("tsnipMute") === "1"; } catch (e) {}
+    var S16 = 60 / 84 / 4; // a sixteenth note at 84 BPM
+    var chords = [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]]; // Cmaj7 Am7 Fmaj7 G7
+    var roots = [36, 33, 41, 43];
+    function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function setup() {
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0;
+      var comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+      echo = ctx.createDelay(1); echo.delayTime.value = S16 * 3;
+      var fb = ctx.createGain(); fb.gain.value = .35; var wet = ctx.createGain(); wet.gain.value = .3;
+      echo.connect(fb); fb.connect(echo); echo.connect(wet); wet.connect(master);
+      noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    function env(g, t, peak, dur) {
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + .006);
+      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    }
+    function pad(t, chord, len) {
+      chord.forEach(function (m) {
+        [-8, 8].forEach(function (det) {
+          var o = ctx.createOscillator(); o.type = "triangle"; o.frequency.value = hz(m); o.detune.value = det;
+          var f = ctx.createBiquadFilter(); f.type = "lowpass";
+          f.frequency.setValueAtTime(650, t); f.frequency.linearRampToValueAtTime(1500, t + len / 2); f.frequency.linearRampToValueAtTime(800, t + len);
+          var g = ctx.createGain();
+          g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.045, t + .9);
+          g.gain.setValueAtTime(.045, t + len - .5); g.gain.linearRampToValueAtTime(.0001, t + len);
+          o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t + len + .05); count++;
+        });
+      });
+    }
+    function tone(t, m, type, peak, dur, toEcho, cutoff) {
+      var o = ctx.createOscillator(); o.type = type; o.frequency.value = hz(m);
+      var g = ctx.createGain(); env(g, t, peak, dur);
+      var out = g;
+      if (cutoff) { var f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = cutoff; o.connect(f); f.connect(g); } else o.connect(g);
+      out.connect(master); if (toEcho) out.connect(echo);
+      o.start(t); o.stop(t + dur + .02); count++;
+    }
+    function kick(t) {
+      var o = ctx.createOscillator(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + .18);
+      var g = ctx.createGain(); env(g, t, .55, .3); o.connect(g); g.connect(master); o.start(t); o.stop(t + .32); count++;
+    }
+    function hit(t, type, freq, peak, dur) {
+      var s = ctx.createBufferSource(); s.buffer = noise;
+      var f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq;
+      var g = ctx.createGain(); env(g, t, peak, dur);
+      s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + .02); count++;
+    }
+    function schedule() {
+      while (nextTime < ctx.currentTime + .12) {
+        var bar = Math.floor(step / 16) % 4, s = step % 16, t = nextTime, c = chords[bar];
+        if (s === 0) pad(t, c, S16 * 16);
+        if (s === 0 || s === 6 || s === 10) tone(t, roots[bar], "sine", .2, S16 * 3.5, false);
+        if (s % 2 === 0) tone(t, c[[0, 2, 1, 3, 2, 1, 3, 2][(s / 2) % 8]] + 12, "sine", .05, S16 * 2.2, true);
+        if (s === 0 || s === 10) kick(t);
+        if (s === 4 || s === 12) hit(t, "bandpass", 1400, .07, .2);
+        if (s % 2 === 1) hit(t, "highpass", 8000, .018, .04);
+        nextTime += S16; step++;
+      }
+    }
+    function fadeTo(v, secs) {
+      var now = ctx.currentTime;
+      master.gain.cancelScheduledValues(now);
+      master.gain.setValueAtTime(master.gain.value, now);
+      master.gain.linearRampToValueAtTime(v, now + secs);
+    }
+    function start() {
+      if (!AC || muted) return;
+      if (!ctx) setup();
+      ctx.resume();
+      if (!timer) { nextTime = ctx.currentTime + .05; timer = setInterval(schedule, 25); }
+      fadeTo(.3, 2.5); on = true;
+    }
+    function stop(secs) {
+      if (!ctx || !on) return;
+      on = false; fadeTo(0, secs);
+      setTimeout(function () { if (!on && timer) { clearInterval(timer); timer = null; ctx.suspend(); } }, secs * 1000 + 150);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (!ctx || !on) return;
+      if (document.hidden) ctx.suspend(); else ctx.resume();
+    });
+    return {
+      want: function () { wanted = true; start(); },
+      release: function (secs) { wanted = false; stop(secs || 2); },
+      muted: function () { return muted; },
+      setMuted: function (m) {
+        muted = m;
+        try { localStorage.setItem("tsnipMute", m ? "1" : "0"); } catch (e) {}
+        if (m) stop(.4); else if (wanted) start();
+      },
+      state: function () { return { ctx: ctx ? ctx.state : "none", notes: count, on: on }; }
+    };
+  }
+  var music = Music();
+
+  var grid = document.getElementById("all");
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  var chartIds = { yearChart: "year", catBars: "cats", hourChart: "hours" };
+  Object.keys(chartIds).forEach(function (id) { var n = document.getElementById(id); if (n) n.setAttribute("data-chart", chartIds[id]); });
+
+  // ---- player: clone each card (ids removed) before the grid is filled ----
+  var frame = document.getElementById("frame"), canvas = document.getElementById("canvas");
+  var slides = document.getElementById("slides"), barsBox = document.getElementById("bars");
+  var count = document.getElementById("count"), playBtn = document.getElementById("play");
+  var keys = cards.map(function (c) { return c.id; });
+  var clones = cards.map(function (c) {
+    var k = c.cloneNode(true);
+    k.removeAttribute("id");
+    k.classList.remove("revealed"); // the story asks first; the grid shows answers
+    k.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+    k.setAttribute("aria-hidden", "true");
+    slides.appendChild(k);
+    fill(k);
+    var seg = document.createElement("span"); seg.appendChild(document.createElement("i")); barsBox.appendChild(seg);
+    return k;
+  });
+  cards.forEach(fill);
+  var segs = barsBox.querySelectorAll("span"), fills = barsBox.querySelectorAll("i");
+
+  var player = document.querySelector(".player"), topbar = document.getElementById("topbar");
+  function fit() {
+    var W = frame.clientWidth, H = frame.clientHeight;
+    var sc = Math.min(W / 390, H / 693), colL = (W - 390 * sc) / 2;
+    canvas.style.height = Math.max(693, H / sc) + "px";
+    canvas.style.left = colL + "px";
+    canvas.style.transform = "scale(" + sc + ")";
+    barsBox.style.left = (colL + 12) + "px"; barsBox.style.right = (colL + 12) + "px";
+    // with room beside the column (landscape, desktop) the buttons sit outside it,
+    // so cards only need to clear the progress bars
+    var beside = colL >= 60;
+    topbar.style.right = (beside ? colL - 54 : colL + 6) + "px";
+    if (immersive) {
+      var top = frame.getBoundingClientRect().top;
+      var below = (beside ? barsBox : topbar).getBoundingClientRect().bottom - top;
+      canvas.style.setProperty("--padtop", Math.ceil((below + 14) / sc) + "px");
+    }
+  }
+  var immersive = false, pushed = false, wentFull = false, ended = false;
+  // closing pops our history entry asynchronously; reopening before that lands must wait for it
+  var backPending = false, pushAfterBack = false;
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(frame); else window.addEventListener("resize", fit);
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var idx = 0, playing = false, held = false, elapsed = 0, last = 0, fast = false;
+  function dur(i) { return fast ? 60 : (parseFloat(cards[i].getAttribute("data-dur")) || 9) * 1000; }
+  function paint() {
+    for (var i = 0; i < fills.length; i++) {
+      fills[i].style.width = i < idx ? "100%" : i > idx ? "0%" : Math.min(100, elapsed / dur(idx) * 100) + "%";
+      segs[i].classList.toggle("done", i < idx);
+    }
+  }
+  function show(i, keepHash) {
+    idx = Math.max(0, Math.min(clones.length - 1, i));
+    clones.forEach(function (c, j) { c.classList.toggle("on", j === idx); c.setAttribute("aria-hidden", j === idx ? "false" : "true"); });
+    clones[idx].scrollTop = 0;
+    if (idx === clones.length - 1) music.release(4);
+    elapsed = 0; count.textContent = (idx + 1) + " / " + clones.length; paint();
+    if (!keepHash) { try { history.replaceState(history.state, "", "#" + keys[idx]); } catch (e) {} }
+  }
+  function setPlaying(p) { playing = p && !reduce; last = 0; }
+  function next() { if (idx < clones.length - 1) show(idx + 1); else finish(); }
+  function prev() { show(idx - 1); }
+  function finish() {
+    setPlaying(false);
+    if (immersive) { ended = true; closeStory(); }
+  }
+
+  var fab = document.getElementById("fab"), fabLabel = document.getElementById("fabLabel");
+  function paintFab() { fabLabel.textContent = ended ? "Watch again" : "Play the story"; }
+
+  function openStory() {
+    if (immersive) return;
+    immersive = true;
+    if (ended || idx === clones.length - 1) show(0);
+    ended = false;
+    player.classList.add("immersive"); document.body.classList.add("story-open");
+    if (backPending) pushAfterBack = true; else pushEntry();
+    if (frame.requestFullscreen) {
+      try { var r = frame.requestFullscreen({ navigationUI: "hide" }); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+    }
+    fit();
+    try { frame.focus({ preventScroll: true }); } catch (e) {}
+    music.want(); setPlaying(true); paintFab();
+  }
+  function closeStory(fromHistory) {
+    if (!immersive) return;
+    immersive = false;
+    player.classList.remove("immersive"); document.body.classList.remove("story-open");
+    setPlaying(false); held = false; music.release(1.2);
+    if (document.fullscreenElement && document.exitFullscreen) { try { var r = document.exitFullscreen(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+    wentFull = false;
+    pushAfterBack = false;
+    if (pushed) { pushed = false; if (!fromHistory) { backPending = true; history.back(); } }
+    fit(); paintFab();
+    try { fab.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function pushEntry() { try { history.pushState({ story: 1 }, "", location.href); pushed = true; } catch (e) {} }
+  window.addEventListener("popstate", function () {
+    if (backPending) { backPending = false; if (pushAfterBack && immersive) { pushAfterBack = false; pushEntry(); } return; }
+    if (immersive) closeStory(true);
+  });
+  document.addEventListener("fullscreenchange", function () {
+    if (document.fullscreenElement) wentFull = true;
+    else if (wentFull && immersive) closeStory();
+  });
+
+  function tick(t) {
+    var c = clones[idx], waiting = (c.classList.contains("quiz") && !c.classList.contains("revealed")) || (immersive && sideways.matches);
+    if (playing && !held && !document.hidden && !waiting) {
+      if (last) elapsed += t - last;
+      if (elapsed >= dur(idx)) next(); else paint();
+    }
+    last = t;
+    requestAnimationFrame(tick);
+  }
+
+  // gestures: tap left 30% back, right 70% forward, hold to pause,
+  // swipe sideways to change card, swipe down to close
+  var downX = 0, downY = 0, downT = 0, pressing = false;
+  frame.addEventListener("pointerdown", function (e) {
+    if (e.target.closest("a, button")) return;
+    pressing = true; downX = e.clientX; downY = e.clientY; downT = Date.now(); held = immersive;
+  });
+  frame.addEventListener("pointerup", function (e) {
+    if (!pressing) return;
+    pressing = false; held = false;
+    var dx = e.clientX - downX, dy = e.clientY - downY, long = Date.now() - downT > 350;
+    if (!immersive) { if (Math.abs(dx) < 12 && Math.abs(dy) < 12) openStory(); return; }
+    if (dy > 90 && dy > Math.abs(dx)) { closeStory(); return; }
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); return; }
+    if (long || Math.abs(dy) > 12) return;
+    var c = canvas.getBoundingClientRect();
+    if (e.clientX - c.left < c.width * .3) prev(); else next();
+  });
+  frame.addEventListener("pointercancel", function () { pressing = false; held = false; });
+  frame.addEventListener("contextmenu", function (e) { if (immersive) e.preventDefault(); });
+  frame.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { if (!immersive) openStory(); else next(); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { prev(); e.preventDefault(); }
+    else if (e.key === " " || e.key === "Enter") { if (!immersive) openStory(); else setPlaying(!playing); e.preventDefault(); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && immersive) closeStory(); });
+
+  document.getElementById("next").addEventListener("click", function () { next(); });
+  document.getElementById("prev").addEventListener("click", function () { prev(); });
+  // Chrome swallows the first click after leaving fullscreen, so a tap (press and
+  // release without moving) also counts; click stays for the keyboard.
+  // openStory and closeStory ignore a second call.
+  function onTap(el, fn) {
+    var x = 0, y = 0;
+    el.addEventListener("pointerdown", function (e) { x = e.clientX; y = e.clientY; });
+    el.addEventListener("pointerup", function (e) { if (Math.abs(e.clientX - x) < 10 && Math.abs(e.clientY - y) < 10) fn(); });
+    el.addEventListener("click", fn);
+  }
+  onTap(playBtn, openStory);
+  onTap(fab, openStory);
+  onTap(document.getElementById("close"), function () { closeStory(); });
+
+  var soundBtn = document.getElementById("sound"), muteBtn = document.getElementById("mute");
+  function paintSound() {
+    var m = music.muted();
+    soundBtn.textContent = m ? "Sound off" : "Sound on"; soundBtn.setAttribute("aria-pressed", m ? "false" : "true");
+    muteBtn.setAttribute("aria-pressed", m ? "true" : "false"); muteBtn.setAttribute("aria-label", m ? "Unmute music" : "Mute music");
+  }
+  function toggleSound() { music.setMuted(!music.muted()); paintSound(); }
+  soundBtn.addEventListener("click", toggleSound);
+  muteBtn.addEventListener("click", toggleSound);
+  paintSound();
+
+  function fromHash() { var i = keys.indexOf((location.hash || "").slice(1)); if (i >= 0) show(i, true); }
+  window.addEventListener("hashchange", fromHash);
+  show(0, true);
+  fromHash();
+  fit();
+  window.__story = {
+    show: show, slides: clones, keys: keys, music: music, open: openStory, close: closeStory,
+    fast: function () { fast = true; document.querySelectorAll(".quiz").forEach(function (q) { q.classList.add("revealed"); }); },
+    reveal: function () { document.querySelectorAll(".quiz").forEach(function (q) { q.classList.add("revealed"); }); },
+    state: function () { return { idx: idx, immersive: immersive, playing: playing, held: held, ended: ended, fab: fabLabel.textContent }; }
+  };
+  requestAnimationFrame(tick);
+
+})();
+</script>
+</body>
+</html>

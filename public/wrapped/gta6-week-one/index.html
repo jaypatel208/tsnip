@@ -124,6 +124,17 @@ body.story-open { overflow: hidden; }
 /* on the poster the floating Play button says it; the story keeps "Tap to start" */
 .player:not(.immersive) .slides .cover .stamp { visibility: hidden; }
 .player.immersive .controls { visibility: hidden; }
+/* a phone held sideways leaves too little height to read a 9:16 card: ask to turn it, like Stories apps */
+.rotate-hint { display: none; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .player.immersive .rotate-hint {
+    display: grid; place-items: center; align-content: center; gap: 14px; position: absolute; inset: 0; z-index: 8;
+    background-color: var(--ink); text-align: center; padding: 24px;
+  }
+}
+.rotate-hint svg { width: 46px; height: 46px; color: var(--amber); }
+.rotate-hint p { margin: 0; font: 700 18px/1.35 var(--body); color: var(--cream); }
+.rotate-hint p + p { font: 400 15px/1.4 var(--body); color: var(--soft); }
 .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; align-items: center; }
 .btn { filter: drop-shadow(4px 4px 0 var(--flamingo)); }
 .btn button {
@@ -256,7 +267,7 @@ body.story-open .fab { display: none; }
 .trow .bar i { display: block; height: 100%; background-image: linear-gradient(90deg, #CC46A0, #FFA948); }
 .trow b { font: 400 18px/1 var(--head); color: var(--amber); text-align: right; }
 .tbl { width: 100%; border-collapse: collapse; font: 600 14.5px/1.2 var(--body); }
-.tbl th { font: 700 12px/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); text-align: left; padding: 0 0 8px; }
+.tbl th { font: 700 13px/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); text-align: left; padding: 0 0 8px; }
 .tbl td { padding: 5px 0; border-top: 1px solid rgba(255, 241, 220, .12); color: var(--cream); vertical-align: middle; }
 .tbl td.x { width: 84px; }
 .tbl .v { display: block; font: 400 18px/1 var(--head); font-variant-numeric: tabular-nums; }
@@ -336,6 +347,7 @@ body.story-open .fab { display: none; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
+      <div class="rotate-hint" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><p>Turn your phone upright</p><p>The story is made for a tall screen. It waits for you.</p></div>
       <div class="poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111222" d="M6 4l15 8-15 8z"/></svg></div>
     </div>
     <div class="controls">
@@ -565,6 +577,7 @@ body.story-open .fab { display: none; }
 <script>
 (function () {
   var NS = "http://www.w3.org/2000/svg";
+  var sideways = window.matchMedia ? window.matchMedia("(orientation: landscape) and (max-height: 520px)") : { matches: false };
   function el(name, attrs, text) {
     var n = document.createElementNS(NS, name);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -872,7 +885,7 @@ body.story-open .fab { display: none; }
   });
 
   function tick(t) {
-    if (playing && !held && !document.hidden) {
+    if (playing && !held && !document.hidden && !(immersive && sideways.matches)) {
       if (last) elapsed += t - last;
       if (elapsed >= dur(idx)) next(); else paint();
     }

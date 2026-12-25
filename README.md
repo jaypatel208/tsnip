@@ -216,6 +216,10 @@ uv run ruff format .
 # Python unit + integration tests (no network, no database)
 uv run python -m unittest discover -s tests -t .
 
+# /wrapped story pages: contrast, overflow, touch targets and real-touch gestures
+# on emulated phones, landscape and desktop (needs Node 22+ and Google Chrome)
+tests/wrapped/check.sh public/wrapped/2026/index.html
+
 # Database tests (pgTAP) — needs Docker and the Supabase CLI
 supabase start
 supabase db reset   # applies supabase/migrations/ to a fresh local DB
