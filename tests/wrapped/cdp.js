@@ -67,6 +67,8 @@ const ALL = [];
     await evaluate(AUDIT);
     for (let i = 0; i < 60; i++) { const t = await evaluate("(document.getElementById('audit') || {}).textContent || ''"); if (t) { result.audit = JSON.parse(t); break; } await sleep(200); }
   } else if (mode === "shots") {
+    // freeze entrance animations so screenshots show the finished layout
+    await evaluate("(() => { const s = document.createElement('style'); s.textContent = '*{animation:none!important;transition:none!important}'; document.head.appendChild(s); })()");
     await shot("page");
     const fab = await centre("#fab");
     await tap(fab[0], fab[1]);
@@ -81,6 +83,15 @@ const ALL = [];
     await tap(fab[0], fab[1]);
     let s = await st(); check("tapping Play opens the story", s.immersive && s.idx === 0 && s.playing, s);
     const fr = await centre("#frame"); check("story covers the whole viewport", Math.abs(fr[2] - w) < 2 && Math.abs(fr[3] - h) < 2, fr);
+    if (await evaluate("!!document.getElementById('pauseBtn')")) {
+      const pb = await centre("#pauseBtn");
+      check("pause button is 48x48", pb[2] >= 48 && pb[3] >= 48, pb);
+      await tap(pb[0], pb[1]); s = await st(); check("pause button pauses", !s.playing && s.idx === 0, s);
+      await tap(pb[0], pb[1]); s = await st(); check("pause button plays again", s.playing && s.idx === 0, s);
+    }
+    await sleep(900);
+    const ms = await evaluate("JSON.stringify(window.__story.music.state())").then(JSON.parse);
+    check("music is playing", ms.playing === true || ms.on === true, ms);
     await tap(w * 0.85, h * 0.45); s = await st(); check("tap right goes forward", s.idx === 1, s);
     await tap(w * 0.85, h * 0.45); s = await st(); check("tap right again", s.idx === 2, s);
     await tap(w * 0.12, h * 0.45); s = await st(); check("tap left goes back", s.idx === 1, s);

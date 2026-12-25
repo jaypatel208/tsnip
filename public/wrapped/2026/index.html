@@ -103,7 +103,9 @@ a { color: inherit; }
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .icon svg { width: 22px; height: 22px; }
-.icon .on-muted { display: none; }
+.icon .on-muted, .icon .i-play { display: none; }
+.icon[aria-pressed="true"] .i-play { display: block; }
+.icon[aria-pressed="true"] .i-pause { display: none; }
 .icon[aria-pressed="true"] .on-muted { display: block; }
 .icon[aria-pressed="true"] .on-sound { display: none; }
 body.story-open { overflow: hidden; }
@@ -150,45 +152,52 @@ body.story-open { overflow: hidden; }
 .fab svg { width: 18px; height: 18px; }
 body.story-open .fab { display: none; }
 
-/* ---------- cards ---------- */
+/* ---------- cards: three zones (headline, the moment, chat and context) ---------- */
 .card {
-  position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 14px;
+  position: relative; isolation: isolate; display: flex; flex-direction: column; container-type: inline-size;
   padding: 30px 26px 30px; background-color: var(--ink-2); color: var(--paper); border-radius: 20px;
   font: 400 16px/1.45 var(--body); overflow: hidden;
 }
 .card::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: var(--grain); opacity: .09; }
 .card > * { margin: 0; position: relative; z-index: 1; min-width: 0; }
 .card :where(p, h2, ul, ol) { margin: 0; }
-.card > .push { margin-top: auto; }
-.card > .contour { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 58%; z-index: 0; color: var(--acc); pointer-events: none; }
+.top, .mid, .bot { display: grid; gap: 12px; align-content: start; }
+.mid { margin-block: auto; padding-block: 18px; }
+.card > .contour { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 40%; z-index: 0; color: var(--acc); pointer-events: none; }
 .eyebrow { font: 600 12.5px/1.25 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
-.serif { font: 400 38px/1.05 var(--serif); letter-spacing: -.005em; color: var(--paper); text-wrap: balance; }
+.serif { font: 400 42px/1.04 var(--serif); letter-spacing: -.005em; color: var(--paper); text-wrap: balance; }
+.serif.xl { font-size: 46px; }
 .serif em { font-style: italic; color: var(--acc); }
-.big { font: italic 900 108px/.86 var(--display); letter-spacing: -.02em; color: var(--acc); font-variant-numeric: tabular-nums; }
-.big.md { font-size: 84px; }
-.lede { font: 500 18px/1.35 var(--body); color: var(--paper); text-wrap: balance; }
+.big { font: italic 900 min(132px, 33cqi)/.84 var(--display); letter-spacing: -.02em; color: var(--acc); font-variant-numeric: tabular-nums; }
+.big.md { font-size: min(100px, 26cqi); }
+.lede { font: 500 19px/1.35 var(--body); color: var(--paper); text-wrap: balance; }
 .note { font: 400 13.5px/1.45 var(--body); color: var(--soft); }
-.ctx { font: 400 14.5px/1.45 var(--body); color: var(--paper); padding-left: 12px; border-left: 2px solid var(--acc); }
+.credit { font: 400 13px/1.45 var(--body); color: var(--soft); }
+.ctx { font: 400 15px/1.45 var(--body); color: var(--paper); padding: 9px 12px; border-left: 2px solid var(--acc); background-color: rgba(24, 22, 31, .9); border-radius: 0 10px 10px 0; }
 .ctx b { color: var(--acc); font-weight: 600; }
 .sticker {
-  align-self: flex-start; transform: rotate(-3deg); font: italic 800 19px/1 var(--display); text-transform: uppercase; letter-spacing: .03em;
+  justify-self: start; transform: rotate(-3deg); font: italic 800 20px/1 var(--display); text-transform: uppercase; letter-spacing: .03em;
   color: var(--ink); background: var(--acc); padding: 7px 12px 6px; border-radius: 6px; box-shadow: 3px 3px 0 rgba(0, 0, 0, .35);
 }
 .stats { list-style: none; padding: 0; display: grid; gap: 9px; }
 .stat { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .stat b { font: italic 800 30px/1 var(--display); color: var(--acc); font-variant-numeric: tabular-nums; }
 .stat span { font: 400 15px/1.4 var(--body); color: var(--paper); }
+/* chat lines, like a live chat feed */
 .msgs { list-style: none; padding: 0; display: grid; gap: 8px; }
-.msg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; background-color: var(--ink-3); border-radius: 14px 14px 14px 4px; padding: 9px 12px 10px; }
+.msg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; background-color: var(--ink-3); border-radius: 16px 16px 16px 4px; padding: 10px 13px 11px; margin-right: 18px; }
+.msg.alt { margin: 0 0 0 18px; border-radius: 16px 16px 4px 16px; }
 .msg .from { font: 600 12.5px/1.25 var(--body); color: var(--acc); }
 .msg time { font: 500 12.5px/1.25 var(--mono); color: var(--soft); white-space: nowrap; justify-self: end; }
-.msg .say { grid-column: 1 / -1; font: 600 17px/1.3 var(--body); color: var(--paper); }
+.msg .say { grid-column: 1 / -1; font: 600 18px/1.3 var(--body); color: var(--paper); }
 .msg .sub { grid-column: 1 / -1; font: 400 13.5px/1.4 var(--body); color: var(--soft); }
-.link { font: 600 15px/1.3 var(--body); color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { font: 600 15px/1 var(--body); color: var(--paper); background-color: var(--ink-3); border: 1px solid rgba(240, 238, 233, .14); padding: 9px 13px; border-radius: 999px; }
+.link { justify-self: start; font: 600 15px/1.3 var(--body); color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
 
 /* cover */
-.cover .farsi { font: italic 400 40px/1.08 var(--serif); color: var(--paper); text-wrap: balance; }
-.cover .year { font: italic 900 168px/.8 var(--display); letter-spacing: -.03em; color: var(--acc); }
+.cover .farsi { font: italic 400 46px/1.08 var(--serif); color: var(--paper); text-wrap: balance; }
+.cover .year { font: italic 900 180px/.8 var(--display); letter-spacing: -.03em; color: var(--acc); }
 .cover .brand { font: 600 13px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--paper); }
 .tapcue { font: italic 800 20px/1 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--acc); }
 
@@ -269,6 +278,10 @@ body.story-open .fab { display: none; }
       <div class="canvas" id="canvas"><div class="slides" id="slides"></div></div>
       <div class="bars" id="bars" aria-hidden="true"></div>
       <div class="topbar" id="topbar">
+        <button type="button" class="icon" id="pauseBtn" aria-label="Pause story" aria-pressed="false">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5l13 7.5-13 7.5z"/></svg>
+        </button>
         <button type="button" class="icon" id="mute" aria-label="Mute music" aria-pressed="false">
           <svg class="on-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
           <svg class="on-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
@@ -297,149 +310,188 @@ body.story-open .fab { display: none; }
 
       <article class="card cover a-lime" id="start" data-dur="7">
         <svg class="contour" aria-hidden="true"></svg>
-        <p class="brand">Tsnip · 2026 Recap</p>
-        <p class="farsi">“Haath kangan ko aarsi kya, padhe likhe ko Farsi kya.”</p>
-        <p class="year push">2026</p>
-        <p class="tapcue">Tap to start ›</p>
+        <div class="top"><p class="brand">Tsnip · 2026 Recap</p></div>
+        <div class="mid"><p class="farsi">“Haath kangan ko aarsi kya, padhe likhe ko Farsi kya.”</p></div>
+        <div class="bot"><p class="year">2026</p><p class="tapcue">Tap to start ›</p></div>
       </article>
 
       <article class="card a-lime" id="first" data-dur="9">
-        <p class="eyebrow">1 January · 00:08:37</p>
-        <h2 class="serif">The year’s first moment came <em>eight minutes in.</em></h2>
-        <ul class="msgs">
-          <li class="msg"><span class="from">Divyo</span><time>00:08</time><span class="say">copied maggu again</span><span class="sub">on a stream called “One Last Stream (No Jokes)”</span></li>
-          <li class="msg"><span class="from">Asuka Bae</span><time>00:16</time><span class="say">omg</span><span class="sub">“Last stream of the year!” Clearly not.</span></li>
-        </ul>
-        <p class="note push">Times in IST. Viewers’ names are left out all year; channels are named.</p>
+        <div class="top"><p class="eyebrow">1 January · 00:08:37</p><h2 class="serif">The year’s first moment came <em>eight minutes in.</em></h2></div>
+        <div class="mid">
+          <ul class="msgs">
+            <li class="msg"><span class="from">Divyo</span><time>00:08</time><span class="say">copied maggu again</span><span class="sub">on a stream called “One Last Stream (No Jokes)”</span></li>
+            <li class="msg alt"><span class="from">Asuka Bae</span><time>00:16</time><span class="say">omg</span><span class="sub">on “Last stream of the year!” It wasn’t.</span></li>
+            <li class="msg"><span class="from">PerkysCalling</span><time>1 Jan</time><span class="say">HAPPY NEW YEAR EVERYONE, 2026 LIVE</span><span class="sub">New Year streams opened the calendar</span></li>
+          </ul>
+        </div>
+        <div class="bot"><p class="note">Times are IST. Channels are named; viewers never are.</p></div>
       </article>
 
       <article class="card a-amber" id="numbers" data-dur="11">
         <svg class="contour" aria-hidden="true"></svg>
-        <p class="eyebrow">2026 in moments</p>
-        <p class="big">19,045</p>
-        <p class="lede">moments saved by viewers typing !ts in YouTube live chat.</p>
-        <p class="sticker">One every 27 minutes, all year</p>
-        <ul class="stats">
-          <li class="stat"><b>1,053</b><span>different people clipping</span></li>
-          <li class="stat"><b>104</b><span>channels, 73 of them new this year</span></li>
-          <li class="stat"><b>3,318</b><span>streams got their timestamps comment</span></li>
-          <li class="stat"><b>23.4M</b><span>views on those streams, 14,520 hours of live</span></li>
-        </ul>
+        <div class="top"><p class="eyebrow">2026 in moments</p></div>
+        <div class="mid"><p class="big">19,045</p><p class="lede">moments saved by viewers typing !ts in YouTube live chat.</p><p class="sticker">One every 27 minutes, all year</p></div>
+        <div class="bot">
+          <ul class="stats">
+            <li class="stat"><b>1,053</b><span>different people clipping</span></li>
+            <li class="stat"><b>104</b><span>channels, 73 of them new this year</span></li>
+            <li class="stat"><b>3,318</b><span>streams got their timestamps comment</span></li>
+            <li class="stat"><b>23.4M</b><span>views on those streams, 14,520 hours of live</span></li>
+          </ul>
+        </div>
       </article>
 
       <article class="card a-pink" id="curve" data-dur="12">
-        <p class="eyebrow">The year at a glance</p>
-        <h2 class="serif">Every month had <em>its own game.</em></h2>
-        <svg class="chart" id="yearChart" viewBox="0 0 338 230" role="img" aria-label="Moments per month in 2026: January 2,049, February 1,999, March 1,550, April 855, May 1,472, June 1,553, July 1,817, August 1,754, September 1,649, October 1,885, November 1,253, December 1,209."></svg>
-        <p class="note push">Moments saved per month, 1 Jan – 25 Dec 2026. The labels show what that month’s streams were mostly playing.</p>
+        <div class="top"><p class="eyebrow">The year at a glance</p><h2 class="serif">Every month had <em>its own game.</em></h2></div>
+        <div class="mid"><svg class="chart" id="yearChart" viewBox="0 0 338 250" role="img" aria-label="Moments per month in 2026: January 2,049, February 1,999, March 1,550, April 855, May 1,472, June 1,553, July 1,817, August 1,754, September 1,649, October 1,885, November 1,253, December 1,209."></svg></div>
+        <div class="bot"><p class="note">Moments per month, 1 Jan – 25 Dec 2026. Labels show what that month’s streams were mostly playing, or what pulled people away.</p></div>
       </article>
 
-      <article class="card a-lime" id="cricket" data-dur="11" data-range="0,89">
+      <article class="card a-lime" id="cricket" data-dur="12" data-range="0,58">
         <svg class="contour" aria-hidden="true"></svg>
-        <p class="eyebrow">Jan – Mar · Cricket winter</p>
-        <h2 class="serif">January was cricket, <em>even in the games.</em></h2>
-        <p class="big md">213</p>
-        <p class="lede">moments on Cricket 26 streams in January alone, two-thirds of the year’s 319.</p>
-        <p class="ctx">The <b>WPL</b> started 9 Jan. On 8 Mar India beat New Zealand by 96 runs to keep the <b>T20 World Cup</b>, India’s top trending match search of 2026.</p>
+        <div class="top"><p class="eyebrow">Jan – Feb · Cricket winter</p><h2 class="serif">Chat played the real fixtures, <em>on the real days.</em></h2></div>
+        <div class="mid">
+          <ul class="msgs">
+            <li class="msg"><span class="from">Be0wulf · Cricket 26</span><time>9 Jan</time><span class="say">MI vs RCB · Women’s Premier League opener</span><span class="sub">the same day the real WPL opened</span></li>
+            <li class="msg alt"><span class="from">Be0wulf · Cricket 26</span><time>21–31 Jan</time><span class="say">India vs New Zealand, five T20s</span><span class="sub">chat: “saal ka pehla match runout ko samarpit”</span></li>
+            <li class="msg"><span class="from">Be0wulf · Cricket 26</span><time>5 Feb</time><span class="say">DC in the WPL final again 😱</span><span class="sub">on the day of the real WPL final</span></li>
+          </ul>
+        </div>
+        <div class="bot"><p class="ctx">On 8 Mar India beat <b>New Zealand</b> for real, by 96 runs, to keep the T20 World Cup: India’s top trending match search of 2026.</p></div>
       </article>
 
-      <article class="card a-blue" id="april" data-dur="11" data-range="90,119">
+      <article class="card a-blue" id="april" data-dur="12" data-range="90,119">
         <svg class="contour" aria-hidden="true"></svg>
-        <p class="eyebrow">April · The quiet month</p>
-        <p class="big">855</p>
-        <p class="lede">moments, the year’s lowest. Streams didn’t stop: there were 248 of them.</p>
-        <ul class="stats">
-          <li class="stat"><b>3.4</b><span>moments per stream in April</span></li>
-          <li class="stat"><b>7.0</b><span>moments per stream in January</span></li>
-        </ul>
-        <p class="ctx">Audiences were somewhere else: <b>IPL 2026</b> ran 28 Mar – 31 May and drew 228.4M viewers, and CBSE board exams ran into April.</p>
+        <div class="top"><p class="eyebrow">April · The quiet month</p><h2 class="serif">IPL and exams <em>took the room.</em></h2></div>
+        <div class="mid">
+          <p class="big">855</p>
+          <p class="lede">moments in April, the year’s lowest: 3.4 per stream, half of January’s 7.0.</p>
+        </div>
+        <div class="bot">
+          <ul class="msgs">
+            <li class="msg"><span class="from">Jimmy Gaming</span><time>12 Apr</time><span class="say">roasting csk</span></li>
+            <li class="msg alt"><span class="from">PerkysCalling</span><time>31 May · 23:29</time><span class="say">rcb</span><span class="sub">the night RCB won their second IPL in a row</span></li>
+          </ul>
+          <p class="note">IPL 2026 ran 28 Mar – 31 May (228.4M viewers); CBSE board exams ran into April (chat: “bio ka exam”).</p>
+        </div>
+      </article>
+
+      <article class="card a-violet" id="slang" data-dur="12">
+        <svg class="contour" aria-hidden="true"></svg>
+        <div class="top"><p class="eyebrow">The internet, in chat</p><h2 class="serif">Chat spoke fluent <em>internet.</em></h2></div>
+        <div class="mid">
+          <p class="big md">aura</p>
+          <p class="lede">38 moments on 12 channels, in every month but November: “aura debt”, “auraLOSSSS”, “w aura clutch”.</p>
+        </div>
+        <div class="bot">
+          <ul class="msgs">
+            <li class="msg"><span class="from">Mast3r</span><time>1 Feb</time><span class="say">67 67</span><span class="sub">“67” was India’s top trending meme of 2026</span></li>
+            <li class="msg alt"><span class="from">PerkysCalling</span><time>11 Apr</time><span class="say">dhurandhar dance</span><span class="sub">three weeks after Dhurandhar: The Revenge, India’s top movie search</span></li>
+          </ul>
+          <p class="note">“Ragebait” made Google’s list of India’s trending slang, alongside “clock it” and “niche”.</p>
+        </div>
       </article>
 
       <article class="card a-pink" id="summer" data-dur="12" data-range="151,242">
         <svg class="contour" aria-hidden="true"></svg>
-        <p class="eyebrow">Jun – Aug · Summer of silly</p>
-        <h2 class="serif">Then everyone started playing <em>dumb games together.</em></h2>
-        <p class="big md">1,378</p>
-        <p class="lede">moments on party and rage games: Meccha Chameleon, Bombanana, rage-bait runs.</p>
-        <p class="sticker">ragebait</p>
-        <p class="ctx">“Ragebait” made <b>Google’s list of India’s trending slang</b> in 2026. Nyla Live’s “The Ultimate Funniest Rage Game” got 61 moments in one stream.</p>
+        <div class="top"><p class="eyebrow">Jun – Aug · Summer of silly</p><h2 class="serif">Then everyone played <em>dumb games together.</em></h2></div>
+        <div class="mid"><p class="big">202</p><p class="lede">moments on party and rage games in July alone, more than any other month: Bombanana, Meccha Chameleon, Chained Together.</p></div>
+        <div class="bot">
+          <ul class="msgs">
+            <li class="msg"><span class="from">Nyla Live · Bombanana</span><time>17 Jul</time><span class="say">wire kaatna haii patience test 😤</span></li>
+            <li class="msg alt"><span class="from">Nyla Live · Bombanana</span><time>17 Jul</time><span class="say">again frustrated left 😔</span></li>
+          </ul>
+        </div>
       </article>
 
-      <article class="card a-amber" id="bgmi" data-dur="12" data-range="212,303">
+      <article class="card a-amber" id="bgmi" data-dur="12" data-range="243,303">
         <svg class="contour" aria-hidden="true"></svg>
-        <p class="eyebrow">Aug – Oct · BGMI season</p>
-        <h2 class="serif">Autumn belonged to <em>BGMI.</em></h2>
-        <p class="big md">1,147</p>
-        <p class="lede">BGMI moments in September and October, its biggest stretch of the year.</p>
-        <ul class="stats">
-          <li class="stat"><b>14</b><span>new channels joined in August, the most of any month</span></li>
-          <li class="stat"><b>456</b><span>streams in September, the busiest month for streams</span></li>
-        </ul>
-        <p class="ctx"><b>BGMI 4.6</b> landed 16 Sep; <b>BGMS Season 5</b> streamed on Kick from 10 Aug. Bigg Boss 20 ran on JioHotstar from 6 Sep.</p>
+        <div class="top"><p class="eyebrow">Sep – Oct · BGMI season</p><h2 class="serif">BGMI added zombies. <em>Chat clipped every one.</em></h2></div>
+        <div class="mid"><p class="big">1,147</p><p class="lede">BGMI moments in September and October, its biggest stretch. After the supernatural 4.6 update on 16 Sep, chats on 8 channels clipped 13 zombie and vampire moments.</p></div>
+        <div class="bot">
+          <ul class="msgs">
+            <li class="msg"><span class="from">Ishi plays</span><time>19 Sep</time><span class="say">zombie jiggle</span></li>
+            <li class="msg alt"><span class="from">DREAMISLive</span><time>18 Oct</time><span class="say">zombie se dar gaye 😹</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card a-violet" id="biggboss" data-dur="11" data-range="248,358">
+        <svg class="contour" aria-hidden="true"></svg>
+        <div class="top"><p class="eyebrow">Sep – Dec · Bigg Boss season</p><h2 class="serif">Even mid-game, chat had <em>Bigg Boss opinions.</em></h2></div>
+        <div class="mid">
+          <ul class="msgs">
+            <li class="msg"><span class="from">RakaZone Gaming</span><time>16 Sep</time><span class="say">biggboss rigged</span><span class="sub">ten days into Bigg Boss 20</span></li>
+            <li class="msg alt"><span class="from">RakaZone Gaming</span><time>22 Dec</time><span class="say">oleee salman bhai main na sehta</span><span class="sub">two days after the finale</span></li>
+          </ul>
+        </div>
+        <div class="bot"><p class="ctx"><b>Bigg Boss 20</b> ran 6 Sep – 20 Dec and passed 200 crore watch hours on JioHotstar. Tsnip’s November and December were its quietest months after April.</p></div>
       </article>
 
       <article class="card a-blue" id="rough" data-dur="13">
-        <p class="eyebrow">The hard part</p>
-        <h2 class="serif">2026 was rough on the tools <em>creators rely on.</em></h2>
-        <ul class="log">
-          <li><time>20 Jan</time><span><b>GitHub</b> delayed scheduled jobs. Tsnip’s checker ran on GitHub’s schedule.</span></li>
-          <li><time>17 Feb</time><span><b>YouTube</b> went down worldwide, 350,000+ outage reports; comments vanished for days around it.</span></li>
-          <li><time>17 Aug</time><span><b>GitHub’s</b> worst outage of the year, about 7.5 hours.</span></li>
-          <li><time>Oct</time><span>Tsnip’s checker was running <b>about 6 times a day instead of 48</b>. Comments arrived hours late, some on the wrong video, and YouTube held many as spam.</span></li>
-        </ul>
-        <p class="note push">Outages from GitHub’s status reports and news coverage; Tsnip’s numbers from its own logs.</p>
+        <div class="top"><p class="eyebrow">The hard part</p><h2 class="serif">2026 was rough on the tools <em>creators rely on.</em></h2></div>
+        <div class="mid">
+          <ul class="log">
+            <li><time>20 Jan</time><span><b>GitHub</b> delayed scheduled jobs. Tsnip’s checker ran on GitHub’s schedule.</span></li>
+            <li><time>17 Feb</time><span><b>YouTube</b> went down worldwide, 350,000+ outage reports; comments vanished for days around it.</span></li>
+            <li><time>17 Aug</time><span><b>GitHub’s</b> worst outage of the year, about 7.5 hours.</span></li>
+            <li><time>Oct</time><span>Tsnip’s checker was running <b>about 6 times a day instead of 48</b>. Comments came hours late, some on the wrong video, and YouTube held many as spam.</span></li>
+          </ul>
+        </div>
+        <div class="bot"><p class="note">Outages from GitHub’s status reports and news coverage; Tsnip’s numbers from its own logs.</p></div>
       </article>
 
       <article class="card a-lime" id="fixed" data-dur="12">
         <svg class="contour" aria-hidden="true"></svg>
-        <p class="eyebrow">So we rebuilt it</p>
-        <p class="big md">4,391</p>
-        <p class="lede">checks since 25 October, when the schedule moved off GitHub to Supabase. Every 22 minutes, on time.</p>
-        <p class="sticker">None missed</p>
-        <ul class="stats">
-          <li class="stat"><b>~10 min</b><span>from a stream ending to its comment, down from 3–5 hours</span></li>
-          <li class="stat"><b>1</b><span>video per comment: each stream’s moments go on its own video</span></li>
-        </ul>
-        <p class="ctx">Comments held as spam? Creators who add <b>@tsnip-bot</b> as an approved user get every one.</p>
+        <div class="top"><p class="eyebrow">So we rebuilt it</p></div>
+        <div class="mid"><p class="big md">4,391</p><p class="lede">checks since 25 October, when the schedule moved off GitHub to Supabase. Every 22 minutes, on time.</p><p class="sticker">None missed</p></div>
+        <div class="bot">
+          <ul class="stats">
+            <li class="stat"><b>~10 min</b><span>from a stream ending to its comment, down from 3–5 hours</span></li>
+            <li class="stat"><b>1</b><span>video per comment: each stream’s moments go on its own video</span></li>
+          </ul>
+          <p class="ctx">Comments held as spam? Creators who add <b>@tsnip-bot</b> as an approved user get every one.</p>
+        </div>
       </article>
 
       <article class="card a-pink" id="gta" data-dur="12" data-range="304,333">
         <svg class="contour" aria-hidden="true"></svg>
-        <p class="eyebrow">Nov · GTA 6</p>
-        <h2 class="serif">Then GTA 6 <em>broke the record.</em></h2>
-        <p class="big">232</p>
-        <p class="lede">moments on 19 November, Tsnip’s busiest day ever: 4.4× an average day.</p>
-        <ul class="log">
-          <li><time>18 Jun</time><span>Streams react to the cover art and pre-order date.</span></li>
-          <li><time>28 Aug</time><span>A day after the Extended Look premiered on Netflix, chats are clipping reactions.</span></li>
-          <li><time>19 Nov</time><span>Launch. GTA VI was 2026’s #1 trending game worldwide on Google.</span></li>
-        </ul>
-        <a class="link push" href="/wrapped/gta6-week-one">Watch the GTA 6 week one story ›</a>
+        <div class="top"><p class="eyebrow">Nov · GTA 6, Google’s #1 game of 2026</p><h2 class="serif">Chat waited all year. <em>Then it broke the record.</em></h2></div>
+        <div class="mid"><p class="big">232</p><p class="lede">moments on 19 November, Tsnip’s busiest day ever: 4.4× an average day.</p></div>
+        <div class="bot">
+          <ul class="msgs">
+            <li class="msg"><span class="from">lavenizz</span><time>9 Feb</time><span class="say">we got aurora in Valorant before GTA 6</span></li>
+            <li class="msg alt"><span class="from">RakaZone Gaming</span><time>18 Nov</time><span class="say">lucia on stream</span></li>
+          </ul>
+          <a class="link" href="/wrapped/gta6-week-one">Watch the GTA 6 week one story ›</a>
+        </div>
       </article>
 
       <article class="card quiz revealed a-lime" id="game" data-dur="12">
-        <p class="eyebrow">Your guess</p>
-        <h2 class="serif">Which game did chats clip <em>the most</em> in 2026?</h2>
-        <div class="choices">
-          <button type="button" class="choice">GTA V and roleplay</button>
-          <button type="button" class="choice" data-answer>Valorant</button>
-          <button type="button" class="choice">BGMI</button>
+        <div class="top"><p class="eyebrow">Your guess</p><h2 class="serif">Which game did chats clip <em>the most</em> in 2026?</h2></div>
+        <div class="mid">
+          <div class="choices">
+            <button type="button" class="choice">GTA V and roleplay</button>
+            <button type="button" class="choice" data-answer>Valorant</button>
+            <button type="button" class="choice">BGMI</button>
+          </div>
         </div>
-        <div class="answer">
+        <div class="bot answer">
           <p class="lede">Valorant, by just 32 moments.</p>
-          <div class="rows" id="catBars" role="img" aria-label="Moments by game: Valorant 3,793, GTA V and roleplay 3,761, BGMI 2,337, party and rage games 1,378, Free Fire 1,165, GTA 6 903."></div>
+          <div class="rows" id="catBars" role="img" aria-label="Moments by game: Valorant 3,793, GTA V and roleplay 3,761, BGMI 2,337, Free Fire 1,165, GTA 6 903, party and rage games 590."></div>
         </div>
       </article>
 
       <article class="card quiz revealed a-violet" id="hour" data-dur="12">
-        <p class="eyebrow">Your guess</p>
-        <h2 class="serif">When do chats clip <em>the most?</em></h2>
-        <div class="choices">
-          <button type="button" class="choice">6 PM</button>
-          <button type="button" class="choice" data-answer>10 PM</button>
-          <button type="button" class="choice">2 AM</button>
+        <div class="top"><p class="eyebrow">Your guess</p><h2 class="serif">When do chats clip <em>the most?</em></h2></div>
+        <div class="mid">
+          <div class="choices">
+            <button type="button" class="choice">6 PM</button>
+            <button type="button" class="choice" data-answer>10 PM</button>
+            <button type="button" class="choice">2 AM</button>
+          </div>
         </div>
-        <div class="answer">
+        <div class="bot answer">
           <svg class="chart" id="hourChart" viewBox="0 0 338 120" role="img" aria-label="Moments by hour of day, IST, peaking at 10 PM with 2,984."></svg>
           <p class="lede">10 PM: 2,984 moments in that hour. Six in ten land between 8 PM and 1 AM, and Thursday is the busiest day.</p>
         </div>
@@ -447,48 +499,50 @@ body.story-open .fab { display: none; }
 
       <article class="card a-amber" id="words" data-dur="11">
         <svg class="contour" aria-hidden="true"></svg>
-        <p class="eyebrow">What chat said</p>
-        <h2 class="serif">Chat’s word of the year: <em>clutch.</em></h2>
-        <p class="big md">1,241</p>
-        <p class="lede">moments named a clutch, a 1vX, an ace or a multi-kill.</p>
-        <ul class="msgs">
-          <li class="msg"><span class="from">Most-used names</span><span class="say">1v3 · clutch · check · 1v4 · 1v2 · trim · camper · jumpscare</span></li>
-        </ul>
-        <p class="note push">89% of all 2026 moments had a name, not just a bare !ts.</p>
+        <div class="top"><p class="eyebrow">What chat said</p><h2 class="serif">Chat’s word of the year: <em>clutch.</em></h2></div>
+        <div class="mid"><p class="big">1,241</p><p class="lede">moments named a clutch, a 1vX, an ace or a multi-kill.</p></div>
+        <div class="bot">
+          <div class="chips"><span>1v3 · 65</span><span>clutch · 62</span><span>check · 62</span><span>1v4 · 56</span><span>1v2 · 50</span><span>trim · 49</span><span>camper · 44</span><span>jumpscare · 23</span></div>
+          <p class="note">89% of all 2026 moments had a name, not just a bare !ts.</p>
+        </div>
       </article>
 
       <article class="card a-pink" id="creators" data-dur="13">
-        <p class="eyebrow">Creators of 2026</p>
-        <h2 class="serif">Four channels, <em>four kinds of chat.</em></h2>
-        <div class="tcards">
-          <div class="tcard"><span class="role">Most moments</span><span class="name">Nyla Live</span><span class="num">3,906</span><span class="det">Peaks at 10 PM. Chat’s word: “kill”.</span></div>
-          <div class="tcard"><span class="role">Most loyal chat</span><span class="name">lavenizz</span><span class="num">3,475</span><span class="det">GTA RP to a 30-day CS2 grind. Word: “jumpscare”.</span></div>
-          <div class="tcard"><span class="role">Crowd favourite</span><span class="name">Jimmy Gaming</span><span class="num">129</span><span class="det">different people clipped his streams, the most of anyone.</span></div>
-          <div class="tcard"><span class="role">Night owl</span><span class="name">G0d S0laris</span><span class="num">115</span><span class="det">moments in one stream, the year’s biggest. Peaks at 2 AM.</span></div>
+        <div class="top"><p class="eyebrow">Creators of 2026</p><h2 class="serif">Four channels, <em>four kinds of chat.</em></h2></div>
+        <div class="mid">
+          <div class="tcards">
+            <div class="tcard"><span class="role">Most moments</span><span class="name">Nyla Live</span><span class="num">3,906</span><span class="det">Peaks at 10 PM. Chat’s word: “kill”.</span></div>
+            <div class="tcard"><span class="role">Most loyal chat</span><span class="name">lavenizz</span><span class="num">3,475</span><span class="det">GTA RP to a 30-day CS2 grind. Word: “jumpscare”.</span></div>
+            <div class="tcard"><span class="role">Crowd favourite</span><span class="name">Jimmy Gaming</span><span class="num">129</span><span class="det">different people clipped his streams, the most of anyone.</span></div>
+            <div class="tcard"><span class="role">Night owl</span><span class="name">G0d S0laris</span><span class="num">115</span><span class="det">moments in one stream, the year’s biggest. Peaks at 2 AM.</span></div>
+          </div>
         </div>
+        <div class="bot"><p class="note">Counted from every 2026 moment on each channel.</p></div>
       </article>
 
       <article class="card a-aqua" id="playbook" data-dur="14">
         <svg class="contour" aria-hidden="true"></svg>
-        <p class="eyebrow">For creators, into 2027</p>
-        <h2 class="serif">What 19,045 moments say <em>about next year.</em></h2>
-        <ul class="tips">
-          <li><span><b>Be live by 9 PM.</b> Six in ten moments land between 8 PM and 1 AM IST.</span></li>
-          <li><span><b>Plan around the big days.</b> GTA 6’s launch was 4.4× a normal day; IPL months are quiet.</span></li>
-          <li><span><b>Clutches get clipped.</b> 1,241 moments named one. Play for the 1v3.</span></li>
-          <li><span><b>Stream for the world.</b> YouTube says 40%+ of live watch time comes from outside the creator’s country, and live auto-dubbing pilots in early 2027.</span></li>
-          <li><span><b>Approve @tsnip-bot</b> so every timestamps comment shows up.</span></li>
-        </ul>
-        <p class="sticker push">Pantone’s colour of 2027: Aqua Splash</p>
+        <div class="top"><p class="eyebrow">For creators, into 2027</p><h2 class="serif">What 19,045 moments say <em>about next year.</em></h2></div>
+        <div class="mid">
+          <ul class="tips">
+            <li><span><b>Be live by 9 PM.</b> Six in ten moments land between 8 PM and 1 AM IST.</span></li>
+            <li><span><b>Ride the calendar.</b> GTA 6’s launch was 4.4× a normal day; IPL and exam months are quiet. Chat follows what India is watching.</span></li>
+            <li><span><b>Clutches get clipped.</b> 1,241 moments named one. Play for the 1v3.</span></li>
+            <li><span><b>Stream for the world.</b> YouTube says 40%+ of live watch time comes from outside the creator’s country; live auto-dubbing pilots in early 2027.</span></li>
+            <li><span><b>Approve @tsnip-bot</b> so every timestamps comment shows up.</span></li>
+          </ul>
+        </div>
+        <div class="bot"><p class="sticker">Colour of 2027: Aqua Splash</p></div>
       </article>
 
       <article class="card a-aqua" id="end" data-dur="9">
         <svg class="contour" aria-hidden="true"></svg>
-        <p class="eyebrow">That was 2026</p>
-        <h2 class="serif">Made by a human, for the people <em>who made the moments.</em></h2>
-        <p class="lede">Tsnip is free, open source and needs no YouTube login.</p>
-        <a class="link push" href="https://github.com/jaypatel208/tsnip">github.com/jaypatel208/tsnip</a>
-        <p class="note">See you in 2027.</p>
+        <div class="top"><p class="eyebrow">That was 2026</p></div>
+        <div class="mid"><h2 class="serif xl">Made by a human, for the people <em>who made the moments.</em></h2><p class="lede">Tsnip is free, open source and needs no YouTube login.</p></div>
+        <div class="bot">
+          <a class="link" href="https://github.com/jaypatel208/tsnip">github.com/jaypatel208/tsnip</a>
+          <p class="credit">Music: “Monkeys Spinning Monkeys” Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 <a href="https://creativecommons.org/licenses/by/4.0/">creativecommons.org/licenses/by/4.0</a></p>
+        </div>
       </article>
 
     </div>
@@ -496,15 +550,15 @@ body.story-open .fab { display: none; }
 
   <footer class="receipts" id="receipts">
     <h2>Receipts</h2>
-    <p>How the numbers were counted: Tsnip’s own database, every !ts saved between 1 Jan and 25 Dec 2026 (IST). Games come from stream titles. Views and hours are YouTube’s current counts for the 3,179 commented streams still online. Outside events are context, not something Tsnip measured. Viewers’ names are left out.</p>
+    <p>How the numbers were counted: Tsnip’s own database, every !ts saved between 1 Jan and 25 Dec 2026 (IST). Games come from stream titles; chat lines are quoted as typed. Views and hours are YouTube’s current counts for the 3,179 commented streams still online. Outside events are context, not something Tsnip measured. Viewers’ names are left out.</p>
+    <p>Music: “Monkeys Spinning Monkeys” Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
     <ul>
       <li><a href="https://khelnow.com/cricket/wpl-2026-schedule-announced-202511">WPL 2026 schedule</a> · <a href="https://www.aljazeera.com/sports/2026/3/8/t20-world-cup-final-india-defeat-new-zealand-by-96-runs-for-third-title">T20 World Cup final</a> · <a href="https://www.republicworld.com/tech/google-year-in-search-2026-gold-prices-ipl-gemini-and-claude-among-india-s-top-trending-searches-2026-12-09-142899">Google Year in Search 2026, India</a></li>
-      <li><a href="https://www.outlookindia.com/sports/cricket/indian-premier-league-2026-start-date-announcement">IPL 2026 dates</a> · <a href="https://www.iplt20.com/news/4377/tata-ipl-2026-final-rcb-v-gt-match-report">IPL final</a> · <a href="https://www.indiantelevision.com/iworld/cricket-comedy-and-ranveer-singh-what-india-actually-streamed-in-the-first-half-of-2026/">Ormax viewership</a> · <a href="https://oneindia.com/india/cbse-board-exam-2026-datesheet-out-class-10-12-exams-begin-february-17-7903069.html">CBSE exam dates</a></li>
-      <li><a href="https://www.deccanherald.com/technology/google-year-in-search-2026-gold-rate-ipl-claude-ai-trends-in-india-4248017">India’s trending slang 2026</a></li>
-      <li><a href="https://www.fonearena.com/blog/492157/bgmi-4-6-update-arrives-september-16-with-midnight-hunters-supernatural-theme-mode.html">BGMI 4.6</a> · <a href="https://indiantelevision.com/iworld/kick-bags-exclusive-streaming-rights-for-bgms-season-5/">BGMS Season 5 on Kick</a> · <a href="https://www.deccanchronicle.com/amp/entertainment/ott/bigg-boss-hindi-season-20-to-premiere-on-september-6-1976472">Bigg Boss 20 premiere</a></li>
+      <li><a href="https://www.outlookindia.com/sports/cricket/indian-premier-league-2026-start-date-announcement">IPL 2026 dates</a> · <a href="https://www.iplt20.com/news/4377/tata-ipl-2026-final-rcb-v-gt-match-report">IPL final, RCB v GT</a> · <a href="https://www.indiantelevision.com/iworld/cricket-comedy-and-ranveer-singh-what-india-actually-streamed-in-the-first-half-of-2026/">Ormax viewership</a> · <a href="https://oneindia.com/india/cbse-board-exam-2026-datesheet-out-class-10-12-exams-begin-february-17-7903069.html">CBSE exam dates</a></li>
+      <li><a href="https://www.storyboard18.com/how-it-works/google-year-in-search-2026-gold-rates-ipl-dhurandhar-the-revenge-and-gemini-among-indias-top-trending-searches-ws-lo-116407.htm">India’s top meme (“67”) and movie (Dhurandhar: The Revenge)</a> · <a href="https://www.boxofficemojo.com/title/tt39139925/">Dhurandhar release</a> · <a href="https://www.deccanherald.com/technology/google-year-in-search-2026-gold-rate-ipl-claude-ai-trends-in-india-4248017">India’s trending slang</a></li>
+      <li><a href="https://www.fonearena.com/blog/492157/bgmi-4-6-update-arrives-september-16-with-midnight-hunters-supernatural-theme-mode.html">BGMI 4.6 supernatural update</a> · <a href="https://www.deccanchronicle.com/amp/entertainment/ott/bigg-boss-hindi-season-20-to-premiere-on-september-6-1976472">Bigg Boss 20 premiere</a> · <a href="https://www.bollywoodhungama.com/news/features/salman-khan-hosted-bigg-boss-20-records-200-crores-watch-hours-becomes-jiohotstars-biggest-entertainment-show-ever/">Bigg Boss 20 watch hours</a></li>
       <li><a href="https://www.githubstatus.com/incidents/fw294tth5m8y">GitHub, 20 Jan</a> · <a href="https://9to5mac.com/2026/02/17/psa-its-not-just-you-youtube-is-down/">YouTube outage, 17 Feb</a> · <a href="https://9to5google.com/2026/02/16/youtube-ad-blocker-comments-descriptions/">YouTube comments vanishing</a> · <a href="https://www.infoworld.com/article/4210864/github-restores-services-after-nearly-8-hour-outage-disrupts-actions-apis-prs-and-copilot.html">GitHub, 17 Aug</a></li>
-      <li><a href="https://www.esquireindia.co.in/tech-and-auto/gaming/gta-6-pre-orders-436-rise-netflix-extended-look-playstation-351-mn-copies-revenue-446-mn-jason-lucia-sensor-tower">GTA 6 pre-orders</a> · <a href="https://www.videogameschronicle.com/news/netflix-says-gta-6-an-extended-look-got-31-1-million-views-and-topped-its-charts-in-nearly-every-country/">Extended Look on Netflix</a> · <a href="https://trends.withgoogle.com/year-in-search/2026/">GTA VI, #1 trending game</a></li>
-      <li><a href="https://www.tubefilter.com/2026/09/23/made-on-youtube-2026-ai-personalization-creator-tools/">Made on YouTube 2026</a> · <a href="https://www.kuow.org/npr-news/2026-12-01/pantone-waves-in-aqua-splash-as-color-of-the-year-2027">Pantone colour of 2027</a></li>
+      <li><a href="https://trends.withgoogle.com/year-in-search/2026/">GTA VI, #1 trending game</a> · <a href="https://www.tubefilter.com/2026/09/23/made-on-youtube-2026-ai-personalization-creator-tools/">Made on YouTube 2026</a> · <a href="https://www.kuow.org/npr-news/2026-12-01/pantone-waves-in-aqua-splash-as-color-of-the-year-2027">Pantone colour of 2027</a></li>
     </ul>
   </footer>
 </div>
@@ -541,15 +595,15 @@ body.story-open .fab { display: none; }
         var x = i / (S7.length - 1) * W, y = H - 16 - S7[i] / MAX * (H * .55);
         d2 += (i === range[0] ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1);
       }
-      svg.appendChild(el("path", { d: d2, pathLength: 1, fill: "none", stroke: "currentColor", "stroke-width": 3.2, "stroke-linecap": "round" }));
+      svg.appendChild(el("path", { d: d2, pathLength: 1, fill: "none", stroke: "currentColor", "stroke-width": 2.6, "stroke-opacity": .55, "stroke-linecap": "round" }));
     }
   }
 
   // ---- the year, month by month ----
-  var MONTHS = [["Jan", 2049, "cricket"], ["Feb", 1999, ""], ["Mar", 1550, ""], ["Apr", 855, "IPL"], ["May", 1472, ""], ["Jun", 1553, "Valorant"],
+  var MONTHS = [["Jan", 2049, "cricket"], ["Feb", 1999, ""], ["Mar", 1550, ""], ["Apr", 855, "IPL + exams"], ["May", 1472, ""], ["Jun", 1553, "Valorant"],
                 ["Jul", 1817, "party"], ["Aug", 1754, ""], ["Sep", 1649, ""], ["Oct", 1885, "BGMI"], ["Nov", 1253, "GTA 6"], ["Dec", 1209, "CS2"]];
   function yearChart(svg) {
-    var W = 338, top = 22, base = 186, slot = W / 12, w = slot * .62, max = 2200, acc = css("--pink"), paper = css("--paper");
+    var W = 338, top = 24, base = 206, slot = W / 12, w = slot * .62, max = 2200, acc = css("--pink"), paper = css("--paper");
     MONTHS.forEach(function (m, i) {
       var h = m[1] / max * (base - top), x = i * slot + (slot - w) / 2;
       svg.appendChild(el("rect", { x: x, y: base - h, width: w, height: h, rx: 4, fill: acc, "fill-opacity": m[0] === "Apr" ? .45 : 1 }));
@@ -560,7 +614,7 @@ body.story-open .fab { display: none; }
   }
 
   // ---- games ----
-  var CATS = [["Valorant", 3793], ["GTA V and roleplay", 3761], ["BGMI", 2337], ["Party and rage games", 1378], ["Free Fire", 1165], ["GTA 6", 903]];
+  var CATS = [["Valorant", 3793], ["GTA V and roleplay", 3761], ["BGMI", 2337], ["Free Fire", 1165], ["GTA 6", 903], ["Party and rage games", 590]];
   function catBars(box) {
     CATS.forEach(function (c) {
       var row = document.createElement("div"); row.className = "row";
@@ -600,95 +654,37 @@ body.story-open .fab { display: none; }
     b.classList.add("picked"); card.classList.add("revealed");
   });
 
-  // ---- music: an original, slow lo-fi loop made with Web Audio (no files, no licence) ----
+  // ---- music: "Monkeys Spinning Monkeys" by Kevin MacLeod (CC BY 4.0), faded through Web Audio
+  // (iOS ignores audio.volume, so fades go through a gain node)
   function Music() {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    var ctx, master, echo, noise, timer = null, nextTime = 0, step = 0;
-    var wanted = false, on = false, muted = false, count = 0;
+    var audio = new Audio("music.mp3"); audio.loop = true; audio.preload = "auto";
+    var AC = window.AudioContext || window.webkitAudioContext, ctx = null, gain = null, timer = null;
+    var wanted = false, on = false, muted = false;
     try { muted = localStorage.getItem("tsnipMute") === "1"; } catch (e) {}
-    var S16 = 60 / 84 / 4; // a sixteenth note at 84 BPM
-    var chords = [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]]; // Cmaj7 Am7 Fmaj7 G7
-    var roots = [36, 33, 41, 43];
-    function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
     function setup() {
-      ctx = new AC();
-      master = ctx.createGain(); master.gain.value = 0;
-      var comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
-      echo = ctx.createDelay(1); echo.delayTime.value = S16 * 3;
-      var fb = ctx.createGain(); fb.gain.value = .35; var wet = ctx.createGain(); wet.gain.value = .3;
-      echo.connect(fb); fb.connect(echo); echo.connect(wet); wet.connect(master);
-      noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-      var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    }
-    function env(g, t, peak, dur) {
-      g.gain.setValueAtTime(.0001, t);
-      g.gain.exponentialRampToValueAtTime(peak, t + .006);
-      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    }
-    function pad(t, chord, len) {
-      chord.forEach(function (m) {
-        [-8, 8].forEach(function (det) {
-          var o = ctx.createOscillator(); o.type = "triangle"; o.frequency.value = hz(m); o.detune.value = det;
-          var f = ctx.createBiquadFilter(); f.type = "lowpass";
-          f.frequency.setValueAtTime(650, t); f.frequency.linearRampToValueAtTime(1500, t + len / 2); f.frequency.linearRampToValueAtTime(800, t + len);
-          var g = ctx.createGain();
-          g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.045, t + .9);
-          g.gain.setValueAtTime(.045, t + len - .5); g.gain.linearRampToValueAtTime(.0001, t + len);
-          o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t + len + .05); count++;
-        });
-      });
-    }
-    function tone(t, m, type, peak, dur, toEcho, cutoff) {
-      var o = ctx.createOscillator(); o.type = type; o.frequency.value = hz(m);
-      var g = ctx.createGain(); env(g, t, peak, dur);
-      var out = g;
-      if (cutoff) { var f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = cutoff; o.connect(f); f.connect(g); } else o.connect(g);
-      out.connect(master); if (toEcho) out.connect(echo);
-      o.start(t); o.stop(t + dur + .02); count++;
-    }
-    function kick(t) {
-      var o = ctx.createOscillator(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + .18);
-      var g = ctx.createGain(); env(g, t, .55, .3); o.connect(g); g.connect(master); o.start(t); o.stop(t + .32); count++;
-    }
-    function hit(t, type, freq, peak, dur) {
-      var s = ctx.createBufferSource(); s.buffer = noise;
-      var f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq;
-      var g = ctx.createGain(); env(g, t, peak, dur);
-      s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + .02); count++;
-    }
-    function schedule() {
-      while (nextTime < ctx.currentTime + .12) {
-        var bar = Math.floor(step / 16) % 4, s = step % 16, t = nextTime, c = chords[bar];
-        if (s === 0) pad(t, c, S16 * 16);
-        if (s === 0 || s === 6 || s === 10) tone(t, roots[bar], "sine", .2, S16 * 3.5, false);
-        if (s % 2 === 0) tone(t, c[[0, 2, 1, 3, 2, 1, 3, 2][(s / 2) % 8]] + 12, "sine", .05, S16 * 2.2, true);
-        if (s === 0 || s === 10) kick(t);
-        if (s === 4 || s === 12) hit(t, "bandpass", 1400, .07, .2);
-        if (s % 2 === 1) hit(t, "highpass", 8000, .018, .04);
-        nextTime += S16; step++;
-      }
+      if (!AC) return;
+      try { ctx = new AC(); var src = ctx.createMediaElementSource(audio); gain = ctx.createGain(); gain.gain.value = 0; src.connect(gain); gain.connect(ctx.destination); }
+      catch (e) { ctx = null; gain = null; }
     }
     function fadeTo(v, secs) {
-      var now = ctx.currentTime;
-      master.gain.cancelScheduledValues(now);
-      master.gain.setValueAtTime(master.gain.value, now);
-      master.gain.linearRampToValueAtTime(v, now + secs);
+      if (gain) { var n = ctx.currentTime; gain.gain.cancelScheduledValues(n); gain.gain.setValueAtTime(gain.gain.value, n); gain.gain.linearRampToValueAtTime(v, n + secs); }
+      else audio.volume = v;
     }
     function start() {
-      if (!AC || muted) return;
-      if (!ctx) setup();
-      ctx.resume();
-      if (!timer) { nextTime = ctx.currentTime + .05; timer = setInterval(schedule, 25); }
-      fadeTo(.3, 2.5); on = true;
+      if (muted) return;
+      if (!ctx && !gain) setup();
+      if (ctx) ctx.resume();
+      var p = audio.play(); if (p && p.catch) p.catch(function () {});
+      clearTimeout(timer); fadeTo(.6, 2.5); on = true;
     }
     function stop(secs) {
-      if (!ctx || !on) return;
-      on = false; fadeTo(0, secs);
-      setTimeout(function () { if (!on && timer) { clearInterval(timer); timer = null; ctx.suspend(); } }, secs * 1000 + 150);
+      if (!on) return;
+      on = false; fadeTo(0, secs); clearTimeout(timer);
+      timer = setTimeout(function () { if (!on) audio.pause(); }, secs * 1000 + 150);
     }
     document.addEventListener("visibilitychange", function () {
-      if (!ctx || !on) return;
-      if (document.hidden) ctx.suspend(); else ctx.resume();
+      if (!on) return;
+      if (document.hidden) audio.pause(); else { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
     });
     return {
       want: function () { wanted = true; start(); },
@@ -699,7 +695,7 @@ body.story-open .fab { display: none; }
         try { localStorage.setItem("tsnipMute", m ? "1" : "0"); } catch (e) {}
         if (m) stop(.4); else if (wanted) start();
       },
-      state: function () { return { ctx: ctx ? ctx.state : "none", notes: count, on: on }; }
+      state: function () { return { ctx: ctx ? ctx.state : "none", playing: !audio.paused, on: on, t: Math.round(audio.currentTime * 10) / 10 }; }
     };
   }
   var music = Music();
@@ -891,6 +887,21 @@ body.story-open .fab { display: none; }
   };
   requestAnimationFrame(tick);
 
+
+  // ---- pause button: stop the cards to read; the music keeps going ----
+  var pauseBtn = document.getElementById("pauseBtn");
+  function paintPause() {
+    pauseBtn.setAttribute("aria-pressed", playing ? "false" : "true");
+    pauseBtn.setAttribute("aria-label", playing ? "Pause story" : "Play story");
+  }
+  var startStop = setPlaying;
+  setPlaying = function (p) { startStop(p); paintPause(); };
+  // act on the tap; skip only the click that same tap fires (click alone = keyboard)
+  var tappedAt = 0;
+  pauseBtn.addEventListener("pointerup", function () { tappedAt = Date.now(); setPlaying(!playing); });
+  pauseBtn.addEventListener("click", function () { if (Date.now() - tappedAt > 700) setPlaying(!playing); });
+  if (reduce) pauseBtn.hidden = true;
+  paintPause();
 })();
 </script>
 </body>
