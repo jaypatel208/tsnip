@@ -89,9 +89,10 @@ const ALL = [];
       await tap(pb[0], pb[1]); s = await st(); check("pause button pauses", !s.playing && s.idx === 0, s);
       await tap(pb[0], pb[1]); s = await st(); check("pause button plays again", s.playing && s.idx === 0, s);
     }
-    await sleep(900);
+    await sleep(1500);
+    // actually audible: a file player is playing, or the synth has scheduled notes
     const ms = await evaluate("JSON.stringify(window.__story.music.state())").then(JSON.parse);
-    check("music is playing", ms.playing === true || ms.on === true, ms);
+    check("music is playing", (ms.playing === true && ms.t > 0) || ms.notes > 0, ms);
     await tap(w * 0.85, h * 0.45); s = await st(); check("tap right goes forward", s.idx === 1, s);
     await tap(w * 0.85, h * 0.45); s = await st(); check("tap right again", s.idx === 2, s);
     await tap(w * 0.12, h * 0.45); s = await st(); check("tap left goes back", s.idx === 1, s);

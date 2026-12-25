@@ -657,7 +657,8 @@ body.story-open .fab { display: none; }
   // ---- music: "Monkeys Spinning Monkeys" by Kevin MacLeod (CC BY 4.0), faded through Web Audio
   // (iOS ignores audio.volume, so fades go through a gain node)
   function Music() {
-    var audio = new Audio("music.mp3"); audio.loop = true; audio.preload = "auto";
+    // absolute: the page is served at /wrapped/2026 (no trailing slash), so "music.mp3" would miss
+    var audio = new Audio("/wrapped/2026/music.mp3"); audio.loop = true; audio.preload = "auto";
     var AC = window.AudioContext || window.webkitAudioContext, ctx = null, gain = null, timer = null;
     var wanted = false, on = false, muted = false;
     try { muted = localStorage.getItem("tsnipMute") === "1"; } catch (e) {}
