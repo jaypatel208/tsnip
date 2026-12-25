@@ -1,11 +1,23 @@
 #!/bin/sh
 # Audit and gesture-test a /wrapped story page on emulated phones, landscape and desktop.
-# Usage: tests/wrapped/check.sh <url or file path>
+# Usage: tests/wrapped/check.sh <url, or a page under public/>
 # Needs Node 22+ and Google Chrome. Prints one line per run; any failure is listed under it.
 set -e
 U="$1"
-case "$U" in http*|file:*) ;; *) U="file://$(realpath "$U")" ;; esac
 D=$(dirname "$0")
+# A file under public/ is served over HTTP like production, so absolute paths
+# such as /wrapped/2026/music.mp3 resolve the same way they do on Vercel.
+case "$U" in
+  http*) ;;
+  *)
+    F=$(realpath "$U"); ROOT=$(realpath "$D/../../public")
+    PORT=$(python3 -c "import socket; s = socket.socket(); s.bind(('127.0.0.1', 0)); print(s.getsockname()[1])")
+    python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$ROOT" >/dev/null 2>&1 &
+    SERVER=$!; trap 'kill $SERVER 2>/dev/null' EXIT; sleep 1
+    REL=${F#"$ROOT"/}; REL=${REL%index.html}
+    U="http://127.0.0.1:$PORT/$REL"
+    ;;
+esac
 report() {
   python3 -c "
 import sys, json
